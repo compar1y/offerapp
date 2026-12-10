@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A0A0A">
+<title>Skaevvn</title>
+<link rel="icon" href="logo.png">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#0A0A0A}
+a{color:#A3A3A3;text-decoration:none}a:hover{color:#FFFFFF}
+.sk-num{font-variant-numeric:tabular-nums}
+.sk-opt:hover{background:#1F1F1F!important;color:#FFFFFF!important}
+@keyframes skDrop{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+.sk-pop{animation:skDrop .16s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion: reduce){.sk-pop{animation:none}}
+.sk-fx{cursor:help;border-bottom:1px dotted #525252;outline:none}.sk-fx:focus-visible{outline:2px solid #60A5FA;outline-offset:2px}
+.sk-mob{display:none!important}
+.sk-btn{-webkit-tap-highlight-color:transparent}
+.sk-btn:focus-visible{outline:2px solid #60A5FA;outline-offset:2px}
+.sk-tab:hover{color:#FFFFFF!important}
+.sk-dots{background-image:radial-gradient(#1F2937 1px,transparent 1px);background-size:18px 18px}
+@media (max-width: 760px){
+.sk-mob{display:flex!important}
+.sk-desk{display:none!important}
+.sk-wrap{padding:12px 14px 120px!important;gap:16px!important}
+}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div style="min-height: 100vh; background: #0A0A0A; color: #EDEDED; font-family: Inter, system-ui, sans-serif; font-size: 13px">
+<div class="sk-wrap" style="max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 20px 32px 48px; display: flex; flex-direction: column; gap: 20px">
+
+<header class="sk-desk" style="display: flex; align-items: center; gap: 28px; padding-bottom: 16px; border-bottom: 1px solid #1C1C1C; flex-wrap: wrap">
+<img src="logo.png" alt="Skaevvn" style="height: 28px; width: auto; display: block">
+<nav aria-label="Navegação principal" style="display: flex; gap: 4px; flex-wrap: wrap">
+<template data-k="for" list="{{tabs}}" as="t" hint-placeholder-count="5">
+<button class="sk-btn sk-tab" aria-current="{{t.cur}}" onClick="{{t.go}}" style="{{t.style}}">{{t.label}}</button>
+</template>
+</nav>
+<div style="flex: 1 1 auto"></div>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 12px; color: #A3A3A3">
+<span style="position: relative; display: inline-flex"><span class="sk-fx sk-num" tabindex="0" onMouseEnter="{{fxHead.enter}}" onMouseLeave="{{fxHead.leave}}" onFocus="{{fxHead.enter}}" onBlur="{{fxHead.leave}}" style="color: #EDEDED; white-space: nowrap">US$ 1 = {{cambioText}}</span><template data-k="if" value="{{fxHead.open}}" hint-placeholder-val="{{ false }}"><span role="tooltip" style="{{fxTipHead}}">{{fxText}}</span></template></span>
+<span class="sk-num" style="white-space: nowrap">Brasília · {{horaBR}}</span>
+</div>
+<div class="sk-dd" style="position: relative">
+<button class="sk-btn" onClick="{{ddPerH.toggle}}" aria-haspopup="listbox" aria-expanded="{{ddPerH.expanded}}" aria-label="{{ddPerH.aria}}" style="{{ddPerH.btn}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true" style="flex: none"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span style="flex: 1 1 auto; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #EDEDED">{{ddPerH.value}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true" style="{{ddPerH.chev}}"><path d="M6 9l6 6 6-6"/></svg></button>
+<template data-k="if" value="{{ddPerH.open}}" hint-placeholder-val="{{ false }}"><div class="sk-pop" role="listbox" style="{{ddPerH.panel}}">
+<template data-k="for" list="{{ddPerH.items}}" as="o" hint-placeholder-count="3"><button class="sk-btn sk-opt" role="option" aria-selected="{{o.sel}}" onClick="{{o.pick}}" style="{{o.style}}"><span>{{o.label}}</span><template data-k="if" value="{{o.on}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2.5" aria-hidden="true" style="flex: none"><path d="M5 12l5 5L20 7"/></svg></template></button></template>
+</div></template>
+</div>
+<button class="sk-btn" onClick="{{toggleDemo}}" aria-pressed="{{demoPressed}}" title="Liga e desliga os dados de demonstração" style="{{demoBtn}}">{{demoLabel}}</button>
+</header>
+
+<header class="sk-mob" style="flex-direction: column; align-items: center; gap: 8px; padding-top: 4px">
+<img src="logo.png" alt="Skaevvn" style="height: 26px; width: auto; display: block">
+<span class="sk-num" style="font-size: 11px; color: #A3A3A3">US$ 1 = {{cambioText}} · Brasília {{horaBR}}</span>
+<button class="sk-btn" onClick="{{toggleDemo}}" aria-pressed="{{demoPressed}}" style="{{demoBtnSm}}">{{demoLabel}}</button>
+</header>
+<template data-k="if" value="{{isSub}}" hint-placeholder-val="{{ false }}">
+<button class="sk-btn sk-mob" onClick="{{goOverview}}" style="font: inherit; font-size: 17px; font-weight: 600; color: #FFFFFF; background: transparent; border: 0; padding: 4px 0; min-height: 44px; align-items: center; gap: 8px; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>{{viewTitle}}</button>
+</template>
+
+<template data-k="if" value="{{showKpiStrip}}" hint-placeholder-val="{{ false }}">
+<section class="sk-desk" aria-label="Indicadores" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px">
+<template data-k="for" list="{{strip}}" as="k" hint-placeholder-count="6">
+<div style="{{k.card}}">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 13px; color: {{k.labelColor}}">{{k.label}}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{k.trend}}" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div>
+<span class="sk-num" style="font-size: clamp(17px, 1.55vw, 22px); font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{k.value}}</span>
+<template data-k="if" value="{{k.isMoney}}" hint-placeholder-val="{{ false }}"><span style="position: relative; display: inline-flex; align-self: flex-start"><span class="sk-fx sk-num" tabindex="0" onMouseEnter="{{k.fx.enter}}" onMouseLeave="{{k.fx.leave}}" onFocus="{{k.fx.enter}}" onBlur="{{k.fx.leave}}" style="font-size: 12px; color: #A3A3A3; white-space: nowrap">{{k.usd}}</span><template data-k="if" value="{{k.fx.open}}" hint-placeholder-val="{{ false }}"><span role="tooltip" style="{{fxTip}}">{{fxText}}</span></template></span></template>
+</div>
+</template>
+</section>
+</template>
+
+<template data-k="if" value="{{isOverview}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+
+<template data-k="if" value="{{noData}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: #0F1B33; border: 1px solid #1E3A6B; border-radius: 14px; padding: 14px 16px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" aria-hidden="true" style="flex: none"><path d="M9 7V3M15 7V3M7 7h10v5a5 5 0 01-10 0zM12 17v4"/></svg>
+<div style="flex: 1 1 220px; min-width: 0"><strong style="font-weight: 600; color: #FFFFFF">Nenhuma fonte conectada</strong><br><span style="color: #93B4E8; font-size: 12px">Conecte o checkout e o Meta Ads pra ver dados reais. Tudo está zerado até lá.</span></div>
+<button class="sk-btn" onClick="{{goInteg}}" style="font: inherit; font-weight: 600; border: 0; border-radius: 10px; padding: 0 16px; min-height: 40px; background: #3B82F6; color: #FFFFFF; cursor: pointer">Configurar</button>
+<button class="sk-btn" onClick="{{toggleDemo}}" style="font: inherit; border: 1px solid #1E3A6B; border-radius: 10px; padding: 0 14px; min-height: 40px; background: transparent; color: #93B4E8; cursor: pointer">Ver demonstração</button>
+</div>
+</template>
+
+<div class="sk-desk" style="display: flex; gap: 12px; align-items: stretch; flex-wrap: wrap">
+<template data-k="for" list="{{topKpis}}" as="k" hint-placeholder-count="4">
+<div tabindex="0" onMouseEnter="{{k.enter}}" onMouseLeave="{{k.leave}}" onFocus="{{k.enter}}" onBlur="{{k.leave}}" style="{{k.card}}">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 13px; color: {{k.labelColor}}">{{k.label}}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{k.trend}}" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div>
+<span class="sk-num" style="font-size: 26px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{k.value}}</span>
+<template data-k="if" value="{{k.isMoney}}" hint-placeholder-val="{{ false }}"><span style="position: relative; display: inline-flex; align-self: flex-start"><span class="sk-fx sk-num" tabindex="0" onMouseEnter="{{k.fx.enter}}" onMouseLeave="{{k.fx.leave}}" onFocus="{{k.fx.enter}}" onBlur="{{k.fx.leave}}" style="font-size: 12px; color: #A3A3A3; white-space: nowrap">{{k.usd}}</span><template data-k="if" value="{{k.fx.open}}" hint-placeholder-val="{{ false }}"><span role="tooltip" style="{{fxTip}}">{{fxText}}</span></template></span></template>
+<template data-k="if" value="{{k.hasTip}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; color: #6B6B6B">Passe o mouse para ver por anúncio</span></template>
+<template data-k="if" value="{{k.open}}" hint-placeholder-val="{{ false }}">
+<div role="tooltip" style="position: absolute; top: calc(100% + 8px); left: 0; z-index: 20; width: 300px; box-sizing: border-box; background: #161616; border: 1px solid #2A2A2A; border-radius: 12px; padding: 14px; box-shadow: 0 16px 40px rgba(0,0,0,0.6); display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 12px; color: #A3A3A3">{{k.tipTitle}}</span>
+<template data-k="for" list="{{k.tip}}" as="t" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 5px">
+<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px"><span style="font-weight: 500">{{t.name}}</span><span class="sk-num" style="color: #A3A3A3">{{t.text}}</span></div>
+<div style="height: 4px; background: #262626; border-radius: 2px"><div style="{{t.bar}}"></div></div>
+</div>
+</template>
+</div>
+</template>
+</div>
+</template>
+<div class="sk-dd" style="position: relative; flex: 0 1 250px; align-self: center; min-width: 0">
+<button class="sk-btn" onClick="{{ddOfO.toggle}}" aria-haspopup="listbox" aria-expanded="{{ddOfO.expanded}}" aria-label="{{ddOfO.aria}}" style="{{ddOfO.btn}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true" style="flex: none"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span style="color: #A3A3A3">Oferta</span><span style="flex: 1 1 auto; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #EDEDED">{{ddOfO.value}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true" style="{{ddOfO.chev}}"><path d="M6 9l6 6 6-6"/></svg></button>
+<template data-k="if" value="{{ddOfO.open}}" hint-placeholder-val="{{ false }}"><div class="sk-pop" role="listbox" style="{{ddOfO.panel}}">
+<template data-k="for" list="{{ddOfO.items}}" as="o" hint-placeholder-count="3"><button class="sk-btn sk-opt" role="option" aria-selected="{{o.sel}}" onClick="{{o.pick}}" style="{{o.style}}"><span>{{o.label}}</span><template data-k="if" value="{{o.on}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2.5" aria-hidden="true" style="flex: none"><path d="M5 12l5 5L20 7"/></svg></template></button></template>
+</div></template>
+</div>
+</div>
+
+<div class="sk-mob" style="flex-direction: column; gap: 8px">
+<template data-k="for" list="{{mobKpis}}" as="k" hint-placeholder-count="4">
+<button class="sk-btn" onClick="{{k.tap}}" aria-expanded="{{k.expanded}}" style="{{k.row}}">
+<span style="display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%"><span style="font-size: 14px; color: {{k.labelColor}}">{{k.label}}</span><span style="display: flex; align-items: center; gap: 8px"><span style="display: flex; flex-direction: column; align-items: flex-end"><span class="sk-num" style="font-size: 17px; font-weight: 600; color: #FFFFFF">{{k.value}}</span><template data-k="if" value="{{k.isMoney}}" hint-placeholder-val="{{ false }}"><span class="sk-num" style="font-size: 11px; color: #A3A3A3">{{k.usd}}</span></template></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{k.trend}}" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span></span>
+<template data-k="if" value="{{k.open}}" hint-placeholder-val="{{ false }}">
+<span style="display: flex; flex-direction: column; gap: 8px; width: 100%; padding-top: 10px; margin-top: 4px; border-top: 1px solid #262626; text-align: left">
+<span style="font-size: 12px; color: #A3A3A3">{{k.tipTitle}}</span>
+<template data-k="for" list="{{k.tip}}" as="t" hint-placeholder-count="3"><span style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px"><span>{{t.name}}</span><span class="sk-num" style="color: #A3A3A3">{{t.text}}</span></span></template>
+</span>
+</template>
+</button>
+</template>
+</div>
+
+<div style="display: flex; gap: 16px; flex-wrap: wrap">
+<section class="sk-desk" aria-label="Outros indicadores" style="flex: 1 1 380px; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-content: start">
+<template data-k="for" list="{{miniKpis}}" as="k" hint-placeholder-count="6">
+<div style="background: #111111; border: 1px solid #262626; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<span style="font-size: 12px; color: #A3A3A3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{k.label}}</span>
+<span class="sk-num" style="font-size: 18px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: {{k.color}}">{{k.value}}</span>
+<template data-k="if" value="{{k.isMoney}}" hint-placeholder-val="{{ false }}"><span style="position: relative; display: inline-flex; align-self: flex-start"><span class="sk-fx sk-num" tabindex="0" onMouseEnter="{{k.fx.enter}}" onMouseLeave="{{k.fx.leave}}" onFocus="{{k.fx.enter}}" onBlur="{{k.fx.leave}}" style="font-size: 12px; color: #A3A3A3; white-space: nowrap">{{k.usd}}</span><template data-k="if" value="{{k.fx.open}}" hint-placeholder-val="{{ false }}"><span role="tooltip" style="{{fxTip}}">{{fxText}}</span></template></span></template>
+<span style="font-size: 11px; line-height: 1.4; color: #6B6B6B">{{k.note}}</span>
+</div>
+</template>
+</section>
+<section aria-label="Vendas por dia" style="flex: 2 1 520px; min-width: 0; background: #111111; border: 1px solid #262626; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 15px; font-weight: 600">Vendas por dia</h2><span class="sk-num" style="font-size: 12px; color: #A3A3A3">{{chartSum}}</span></div>
+<div style="display: flex; gap: 8px">
+<div class="sk-num" style="display: flex; flex-direction: column; justify-content: space-between; height: 200px; font-size: 11px; color: #6B6B6B; text-align: right; flex: none; width: 28px"><template data-k="for" list="{{chartTicks}}" as="t" hint-placeholder-count="5"><span>{{t}}</span></template></div>
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<svg viewBox="0 0 600 200" preserveAspectRatio="none" role="img" aria-label="{{chartAria}}" style="width: 100%; height: 200px; display: block">
+<defs><linearGradient id="skArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B82F6" stop-opacity="0.35"/><stop offset="1" stop-color="#3B82F6" stop-opacity="0"/></linearGradient></defs>
+<path d="M0 0.5H600M0 50H600M0 100H600M0 150H600M0 199.5H600" stroke="#1F1F1F" fill="none" vector-effect="non-scaling-stroke"/>
+<path d="{{chartArea}}" fill="url(#skArea)"/>
+<path d="{{chartLine}}" fill="none" stroke="#3B82F6" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+</svg>
+<div style="display: flex; justify-content: space-between; font-size: 11px; color: #6B6B6B"><template data-k="for" list="{{days}}" as="d" hint-placeholder-count="7"><span>{{d}}</span></template></div>
+</div>
+</div>
+</section>
+</div>
+
+<div style="display: flex; gap: 16px; flex-wrap: wrap">
+<section aria-label="Resumo do funil" style="flex: 1 1 380px; min-width: 0; background: #111111; border: 1px solid #262626; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 15px; font-weight: 600">Funil de conversão</h2><button class="sk-btn" onClick="{{goFunil}}" style="font: inherit; color: #A3A3A3; background: transparent; border: 0; cursor: pointer; min-height: 32px">Ver funil ›</button></div>
+<div style="display: flex; align-items: center; gap: 8px">
+<template data-k="for" list="{{funnelMini}}" as="f" hint-placeholder-count="3">
+<div style="{{f.style}}"><span style="font-size: 12px; color: {{f.labelColor}}">{{f.label}}</span><span class="sk-num" style="font-size: 20px; font-weight: 600">{{f.value}}</span></div>
+<template data-k="if" value="{{f.arrow}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" aria-hidden="true" style="flex: none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></template>
+</template>
+</div>
+</section>
+<section aria-label="Jornadas recentes" style="flex: 1.4 1 420px; min-width: 0; background: #111111; border: 1px solid #262626; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 15px; font-weight: 600">Jornadas recentes</h2><button class="sk-btn" onClick="{{goJornadas}}" style="font: inherit; color: #A3A3A3; background: transparent; border: 0; cursor: pointer; min-height: 32px">Ver todas ›</button></div>
+<template data-k="if" value="{{hasSales}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<template data-k="for" list="{{lastNodes}}" as="n" hint-placeholder-count="4"><span style="{{n.style}}">{{n.name}}</span><template data-k="if" value="{{n.arrow}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="color: #3B82F6">→</span></template></template>
+</div>
+<span style="font-size: 12px; color: #A3A3A3">{{lastMeta}}</span>
+</template>
+<template data-k="if" value="{{noSales}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; padding: 18px; text-align: center; color: #6B6B6B; border: 1px dashed #262626; border-radius: 10px">Nenhuma venda ainda. Cada compra aparece aqui com o caminho de anúncios.</p></template>
+</section>
+</div>
+</div>
+</template>
+
+<template data-k="if" value="{{isJornadas}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="sk-desk" style="display: flex; gap: 16px; align-items: stretch; min-height: 520px">
+<section aria-label="Vendas recentes" style="flex: 0 0 260px; background: #111111; border: 1px solid #262626; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0 0 6px; font-size: 15px; font-weight: 600">Vendas recentes</h2>
+<template data-k="for" list="{{sales}}" as="s" hint-placeholder-count="3">
+<button class="sk-btn" onClick="{{s.pick}}" aria-pressed="{{s.pressed}}" style="{{s.style}}">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><path d="M3 4h2l2.5 11h11L21 8H7"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; text-align: left"><span style="font-weight: 500; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{s.title}}</span><span style="font-size: 11px; color: #A3A3A3">{{s.sub}}</span></span>
+<span aria-hidden="true">›</span>
+</button>
+</template>
+<template data-k="if" value="{{noSales}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; color: #6B6B6B; font-size: 12px; line-height: 1.5">Nenhuma venda ainda.</p></template>
+</section>
+<section class="sk-dots" aria-label="Canvas da jornada" style="flex: 1 1 auto; min-width: 0; position: relative; background-color: #0C0C0C; border: 1px solid #262626; border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 32px">
+<template data-k="if" value="{{hasSales}}" hint-placeholder-val="{{ false }}">
+<div style="{{zoomStyle}}">
+<template data-k="for" list="{{nodes}}" as="n" hint-placeholder-count="4">
+<div style="{{n.style}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{n.icon}}"/></svg><span>{{n.name}}</span></div>
+<template data-k="if" value="{{n.arrow}}" hint-placeholder-val="{{ true }}"><svg width="28" height="14" viewBox="0 0 34 14" aria-hidden="true" style="flex: none"><path d="M0 7h30M24 1l6 6-6 6" fill="none" stroke="#3B82F6" stroke-width="2"/></svg></template>
+</template>
+</div>
+</template>
+<template data-k="if" value="{{noSales}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; max-width: 320px">
+<p style="margin: 0; color: #A3A3A3; line-height: 1.5">Nenhuma venda ainda. Quando a primeira compra entrar, o caminho de anúncios dela aparece aqui.</p>
+<button class="sk-btn" onClick="{{goInteg}}" style="font: inherit; border: 1px solid #262626; border-radius: 10px; padding: 0 14px; min-height: 40px; background: #111111; color: #EDEDED; cursor: pointer">Configurar integrações</button>
+</div>
+</template>
+<div style="position: absolute; left: 16px; bottom: 16px; display: flex; gap: 8px">
+<button class="sk-btn" aria-label="Aproximar" onClick="{{zoomIn}}" style="width: 36px; height: 36px; border-radius: 8px; border: 1px solid #262626; background: #111111; color: #EDEDED; cursor: pointer; font-size: 18px">+</button>
+<button class="sk-btn" aria-label="Afastar" onClick="{{zoomOut}}" style="width: 36px; height: 36px; border-radius: 8px; border: 1px solid #262626; background: #111111; color: #EDEDED; cursor: pointer; font-size: 18px">−</button>
+<button class="sk-btn" aria-label="Ajustar à tela" onClick="{{zoomFit}}" style="width: 36px; height: 36px; border-radius: 8px; border: 1px solid #262626; background: #111111; color: #EDEDED; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</div>
+</section>
+<section aria-label="Detalhes da jornada" style="flex: 0 0 290px; background: #111111; border: 1px solid #262626; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Detalhes da jornada</h2>
+<template data-k="if" value="{{hasSales}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #1F1F1F">
+<span style="width: 40px; height: 40px; flex: none; border-radius: 999px; background: #1A1A1A; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></span>
+<div style="min-width: 0"><div style="font-weight: 500; color: #FFFFFF">{{sel.email}}</div><div style="font-size: 12px; color: #A3A3A3">{{sel.date}}</div></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<div style="background: #0D0D0D; border: 1px solid #1F1F1F; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 11px; color: #A3A3A3">Acessos</span><span class="sk-num" style="font-size: 18px; font-weight: 600">{{sel.acessos}}</span></div>
+<div style="background: #0D0D0D; border: 1px solid #1F1F1F; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 11px; color: #A3A3A3">Até comprar</span><span class="sk-num" style="font-size: 18px; font-weight: 600">{{sel.dias}}</span></div>
+</div>
+<div style="background: #0D0D0D; border: 1px solid #1F1F1F; border-radius: 10px; padding: 10px 12px; font-size: 12px; color: #A3A3A3">{{sel.bump}}</div>
+<h3 style="margin: 4px 0 0; font-size: 13px; font-weight: 600">Atribuição</h3>
+<template data-k="for" list="{{sel.attr}}" as="a" hint-placeholder-count="3">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #0D0D0D; border: 1px solid #1F1F1F; border-radius: 10px; padding: 10px 12px"><span style="font-weight: 500">{{a.name}}</span><span style="{{a.badge}}">{{a.type}}</span></div>
+</template>
+</template>
+<template data-k="if" value="{{noSales}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; color: #6B6B6B; font-size: 12px; line-height: 1.5">Selecione uma venda pra ver comprador, acessos, tempo até comprar e atribuição.</p></template>
+</section>
+</div>
+
+<div class="sk-mob" style="flex-direction: column; gap: 12px">
+<template data-k="for" list="{{sales}}" as="s" hint-placeholder-count="2">
+<button class="sk-btn" onClick="{{s.pick}}" aria-pressed="{{s.pressed}}" style="{{s.style}}">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><path d="M3 4h2l2.5 11h11L21 8H7"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; text-align: left"><span style="font-weight: 500; color: #FFFFFF">{{s.title}}</span><span style="font-size: 11px; color: #A3A3A3">{{s.sub}}</span></span>
+</button>
+</template>
+<template data-k="if" value="{{hasSales}}" hint-placeholder-val="{{ false }}">
+<div class="sk-dots" style="background-color: #0C0C0C; border: 1px solid #262626; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+<template data-k="for" list="{{nodes}}" as="n" hint-placeholder-count="4">
+<div style="{{n.styleV}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{n.icon}}"/></svg><span>{{n.name}}</span></div>
+<template data-k="if" value="{{n.arrow}}" hint-placeholder-val="{{ true }}"><svg width="14" height="24" viewBox="0 0 14 24" aria-hidden="true"><path d="M7 0v20M1 14l6 6 6-6" fill="none" stroke="#3B82F6" stroke-width="2"/></svg></template>
+</template>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div style="background: #111111; border: 1px solid #262626; border-radius: 12px; padding: 12px 8px; text-align: center; display: flex; flex-direction: column; gap: 4px"><span class="sk-num" style="font-size: 16px; font-weight: 600">{{sel.acessos}}</span><span style="font-size: 11px; color: #A3A3A3">acessos</span></div>
+<div style="background: #111111; border: 1px solid #262626; border-radius: 12px; padding: 12px 8px; text-align: center; display: flex; flex-direction: column; gap: 4px"><span class="sk-num" style="font-size: 16px; font-weight: 600">{{sel.dias}}</span><span style="font-size: 11px; color: #A3A3A3">até comprar</span></div>
+<div style="background: #111111; border: 1px solid #262626; border-radius: 12px; padding: 12px 8px; text-align: center; display: flex; flex-direction: column; gap: 4px"><span class="sk-num" style="font-size: 16px; font-weight: 600">{{sel.bumpShort}}</span><span style="font-size: 11px; color: #A3A3A3">order bump</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<template data-k="for" list="{{sel.attr}}" as="a" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; align-items: center; background: #111111; border: 1px solid #262626; border-radius: 12px; padding: 12px 14px"><span style="font-weight: 500">{{a.name}}</span><span style="{{a.badge}}">{{a.type}}</span></div></template>
+</div>
+</template>
+<template data-k="if" value="{{noSales}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; padding: 24px 16px; text-align: center; color: #6B6B6B; border: 1px dashed #262626; border-radius: 12px; line-height: 1.5">Nenhuma venda ainda. O caminho de cada compra aparece aqui.</p></template>
+</div>
+</div>
+</template>
+
+<template data-k="if" value="{{isAnuncios}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="sk-desk" style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap">
+<div class="sk-dd" style="position: relative">
+<button class="sk-btn" onClick="{{ddPerA.toggle}}" aria-haspopup="listbox" aria-expanded="{{ddPerA.expanded}}" aria-label="{{ddPerA.aria}}" style="{{ddPerA.btn}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true" style="flex: none"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span style="flex: 1 1 auto; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #EDEDED">{{ddPerA.value}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true" style="{{ddPerA.chev}}"><path d="M6 9l6 6 6-6"/></svg></button>
+<template data-k="if" value="{{ddPerA.open}}" hint-placeholder-val="{{ false }}"><div class="sk-pop" role="listbox" style="{{ddPerA.panel}}">
+<template data-k="for" list="{{ddPerA.items}}" as="o" hint-placeholder-count="3"><button class="sk-btn sk-opt" role="option" aria-selected="{{o.sel}}" onClick="{{o.pick}}" style="{{o.style}}"><span>{{o.label}}</span><template data-k="if" value="{{o.on}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2.5" aria-hidden="true" style="flex: none"><path d="M5 12l5 5L20 7"/></svg></template></button></template>
+</div></template>
+</div>
+<div class="sk-dd" style="position: relative">
+<button class="sk-btn" onClick="{{ddOfA.toggle}}" aria-haspopup="listbox" aria-expanded="{{ddOfA.expanded}}" aria-label="{{ddOfA.aria}}" style="{{ddOfA.btn}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true" style="flex: none"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span style="color: #A3A3A3">Oferta</span><span style="flex: 1 1 auto; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #EDEDED">{{ddOfA.value}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true" style="{{ddOfA.chev}}"><path d="M6 9l6 6 6-6"/></svg></button>
+<template data-k="if" value="{{ddOfA.open}}" hint-placeholder-val="{{ false }}"><div class="sk-pop" role="listbox" style="{{ddOfA.panel}}">
+<template data-k="for" list="{{ddOfA.items}}" as="o" hint-placeholder-count="3"><button class="sk-btn sk-opt" role="option" aria-selected="{{o.sel}}" onClick="{{o.pick}}" style="{{o.style}}"><span>{{o.label}}</span><template data-k="if" value="{{o.on}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2.5" aria-hidden="true" style="flex: none"><path d="M5 12l5 5L20 7"/></svg></template></button></template>
+</div></template>
+</div>
+</div>
+<template data-k="if" value="{{hasAds}}" hint-placeholder-val="{{ false }}">
+<div class="sk-desk" style="display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap">
+<section aria-label="Tabela de anúncios" style="flex: 2 1 560px; min-width: 0; background: #111111; border: 1px solid #262626; border-radius: 14px; padding: 8px 16px 16px">
+<div style="overflow-x: auto">
+<table class="sk-num" style="width: 100%; border-collapse: separate; border-spacing: 0 6px; min-width: 600px">
+<thead><tr style="color: #A3A3A3; font-size: 12px; text-align: left">
+<th style="font-weight: 500; padding: 10px 12px">Anúncio</th><th style="font-weight: 500; padding: 10px 8px">Gasto</th><th style="font-weight: 500; padding: 10px 8px">Diretas</th><th style="font-weight: 500; padding: 10px 8px">Assistidas</th><th style="font-weight: 500; padding: 10px 8px">CPA</th><th style="font-weight: 500; padding: 10px 8px">ROAS</th><th style="font-weight: 500; padding: 10px 8px">Leitura</th>
+</tr></thead>
+<tbody>
+<template data-k="for" list="{{ads}}" as="a" hint-placeholder-count="5">
+<tr>
+<td style="{{a.cellFirst}}"><button class="sk-btn" onClick="{{a.pick}}" aria-pressed="{{a.pressed}}" style="font: inherit; font-weight: 600; color: #FFFFFF; background: transparent; border: 0; padding: 0; cursor: pointer; display: flex; align-items: center; gap: 10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true"><path d="M3 11l15-6v14L3 13zM7 13v5"/></svg>{{a.name}}</button></td>
+<td style="{{a.cell}}">{{a.spendText}}<br><span class="sk-num" title="{{fxText}}" style="font-size: 11px; color: #8A8A8A">{{a.spendUsd}}</span></td><td style="{{a.cell}}">{{a.direct}}</td><td style="{{a.cell}}">{{a.assist}}</td><td style="{{a.cellCpa}}">{{a.cpaText}}<br><span class="sk-num" title="{{fxText}}" style="font-size: 11px; color: #8A8A8A">{{a.cpaUsd}}</span></td><td style="{{a.cell}}">{{a.roasText}}</td>
+<td style="{{a.cellLast}}"><span style="{{a.badgeStyle}}">{{a.badge}}</span></td>
+</tr>
+</template>
+</tbody>
+</table>
+</div>
+<div aria-label="Legenda da leitura" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 4px 0; border-top: 1px solid #1F1F1F; margin-top: 6px">
+<template data-k="for" list="{{legend}}" as="l" hint-placeholder-count="5"><span title="{{l.desc}}" style="{{l.style}}">{{l.name}}</span></template>
+<span style="font-size: 11px; color: #6B6B6B; flex: 1 1 260px">{{legendHelp}}</span>
+</div>
+</section>
+<section aria-label="Detalhe do anúncio" style="flex: 1 1 300px; min-width: 0; background: #111111; border: 1px solid #262626; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid #1F1F1F"><span style="font-size: 20px; font-weight: 600">{{selAd.name}}</span><span style="{{selAd.badgeStyle}}">{{selAd.badge}}</span></div>
+<h3 style="margin: 0; font-size: 14px; font-weight: 600">Atribuição das vendas</h3>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between"><span style="color: #A3A3A3">Último clique (direta)</span><span class="sk-num" style="font-weight: 600">{{selAd.direct}}</span></div><div style="height: 8px; background: #1F1F1F; border-radius: 4px"><div style="{{selAd.barDirect}}"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between"><span style="color: #A3A3A3">Assistida (no caminho)</span><span class="sk-num" style="font-weight: 600">{{selAd.assist}}</span></div><div style="height: 8px; background: #1F1F1F; border-radius: 4px"><div style="{{selAd.barAssist}}"></div></div></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div style="background: #0D0D0D; border: 1px solid #1F1F1F; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-size: 11px; color: #A3A3A3">Gasto</span><span class="sk-num" style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{selAd.spendText}}</span><span class="sk-num" title="{{fxText}}" style="font-size: 11px; color: #8A8A8A">{{selAd.spendUsd}}</span></div>
+<div style="background: #0D0D0D; border: 1px solid #1F1F1F; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-size: 11px; color: #A3A3A3">CPA</span><span class="sk-num" style="font-weight: 600; white-space: nowrap">{{selAd.cpaText}}</span><span class="sk-num" title="{{fxText}}" style="font-size: 11px; color: #8A8A8A">{{selAd.cpaUsd}}</span></div>
+<div style="background: #0D0D0D; border: 1px solid #1F1F1F; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-size: 11px; color: #A3A3A3">ROAS</span><span class="sk-num" style="font-weight: 600">{{selAd.roasText}}</span></div>
+</div>
+<p style="margin: 0; font-size: 12px; line-height: 1.5; color: #6B6B6B">{{selAd.desc}}</p>
+</section>
+</div>
+<div class="sk-mob" style="flex-direction: column; gap: 10px">
+<template data-k="for" list="{{ads}}" as="a" hint-placeholder-count="4">
+<button class="sk-btn" onClick="{{a.pick}}" aria-pressed="{{a.pressed}}" style="{{a.mobStyle}}">
+<span style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 8px"><span style="font-size: 16px; font-weight: 600; color: #FFFFFF">{{a.name}}</span><span style="{{a.badgeStyle}}">{{a.badge}}</span></span>
+<span class="sk-num" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; text-align: left">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #A3A3A3">ROAS</span><span style="font-size: 16px; font-weight: 600; color: #FFFFFF">{{a.roasText}}</span></span>
+<span style="display: flex; flex-direction: column; gap: 2px; border-left: 1px solid #262626; padding-left: 12px"><span style="font-size: 11px; color: #A3A3A3">Diretas</span><span style="font-size: 16px; font-weight: 600; color: #FFFFFF">{{a.direct}}</span></span>
+<span style="display: flex; flex-direction: column; gap: 2px; border-left: 1px solid #262626; padding-left: 12px"><span style="font-size: 11px; color: #A3A3A3">Assistidas</span><span style="font-size: 16px; font-weight: 600; color: #FFFFFF">{{a.assist}}</span></span>
+</span>
+</button>
+</template>
+</div>
+</template>
+<template data-k="if" value="{{noAds}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 48px 20px; text-align: center; background: #111111; border: 1px dashed #262626; border-radius: 14px">
+<p style="margin: 0; color: #A3A3A3; line-height: 1.5; max-width: 380px">Nenhum anúncio com dados ainda. Conecte o Meta Ads pra ver gasto, vendas diretas, assistidas e a leitura de cada anúncio.</p>
+<button class="sk-btn" onClick="{{goInteg}}" style="font: inherit; font-weight: 600; border: 0; border-radius: 10px; padding: 0 16px; min-height: 44px; background: #3B82F6; color: #FFFFFF; cursor: pointer">Ir para Integrações</button>
+</div>
+</template>
+</div>
+</template>
+
+<template data-k="if" value="{{isFunil}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<section class="sk-desk" aria-label="Funil de conversão" style="background: #111111; border: 1px solid #262626; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Funil de conversão</h2>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); text-align: center">
+<template data-k="for" list="{{funnel}}" as="f" hint-placeholder-count="5"><div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #A3A3A3">{{f.label}}</span><span class="sk-num" style="font-size: 24px; font-weight: 600">{{f.value}}</span><span class="sk-num" title="{{f.costTitle}}" style="font-size: 11px; color: #6B6B6B; white-space: nowrap">{{f.cost}}</span><template data-k="if" value="{{f.hasCr}}" hint-placeholder-val="{{ false }}"><span class="sk-num" title="Visitas à página ÷ cliques no anúncio. Meta da base: acima de 70%." style="font-size: 11px; color: {{f.crColor}}; white-space: nowrap">Connect rate {{f.cr}}</span></template></div></template>
+</div>
+<div style="position: relative; height: 170px">
+<svg viewBox="0 0 1000 170" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<defs><linearGradient id="skBand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3B82F6" stop-opacity="0.9"/><stop offset="1" stop-color="#1D4ED8" stop-opacity="0.55"/></linearGradient></defs>
+<path d="{{bandPath}}" fill="url(#skBand)"/>
+</svg>
+<template data-k="for" list="{{funnel}}" as="f" hint-placeholder-count="5"><span style="{{f.dot}}"></span></template>
+</div>
+<span style="font-size: 12px; color: #6B6B6B; margin-bottom: -6px">Taxa de passagem de uma etapa para a outra</span>
+<div style="position: relative; height: 44px">
+<template data-k="for" list="{{rates}}" as="r" hint-placeholder-count="4"><span class="sk-num" title="{{r.title}}" style="{{r.style}}">{{r.value}}</span></template>
+</div>
+</section>
+<section class="sk-mob" aria-label="Funil de conversão" style="flex-direction: column; gap: 0">
+<span style="font-size: 12px; color: #A3A3A3; padding-bottom: 10px">Taxa sobre a etapa anterior</span>
+<template data-k="for" list="{{funnel}}" as="f" hint-placeholder-count="5">
+<template data-k="if" value="{{f.hasRate}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 12px; height: 28px; padding-left: 9px"><span style="width: 2px; height: 100%; background: #1E3A6B"></span><span class="sk-num" style="font-size: 12px; color: #93B4E8">↓ {{f.rate}}</span></div></template>
+<div style="display: flex; align-items: center; gap: 12px"><span style="{{f.dotM}}"></span><div style="{{f.rowM}}"><span style="display: flex; flex-direction: column; gap: 2px"><span>{{f.label}}</span><span class="sk-num" style="font-size: 11px; color: #6B6B6B">{{f.cost}}</span><template data-k="if" value="{{f.hasCr}}" hint-placeholder-val="{{ false }}"><span class="sk-num" style="font-size: 11px; color: {{f.crColor}}">Connect rate {{f.cr}}</span></template></span><span class="sk-num" style="font-weight: 600; font-size: 16px">{{f.value}}</span></div></div>
+</template>
+</section>
+<section aria-label="Vendas por dia" style="background: #111111; border: 1px solid #262626; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><h2 style="margin: 0; font-size: 15px; font-weight: 600">Vendas por dia</h2><span class="sk-num" style="font-size: 12px; color: #A3A3A3">{{chartSum}}</span></div>
+<svg viewBox="0 0 600 160" preserveAspectRatio="none" role="img" aria-label="{{chartAria}}" style="width: 100%; height: 160px; display: block">
+<path d="M0 0.5H600M0 40H600M0 80H600M0 120H600M0 159.5H600" stroke="#1F1F1F" fill="none" vector-effect="non-scaling-stroke"/>
+<path d="{{chartAreaS}}" fill="url(#skArea2)"/>
+<defs><linearGradient id="skArea2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B82F6" stop-opacity="0.3"/><stop offset="1" stop-color="#3B82F6" stop-opacity="0"/></linearGradient></defs>
+<path d="{{chartLineS}}" fill="none" stroke="#3B82F6" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+</svg>
+<div style="display: flex; justify-content: space-between; font-size: 11px; color: #6B6B6B"><template data-k="for" list="{{days}}" as="d" hint-placeholder-count="7"><span>{{d}}</span></template></div>
+</section>
+</div>
+</template>
+
+<template data-k="if" value="{{isInteg}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 16px">
+<span style="width: 52px; height: 52px; flex: none; border-radius: 14px; background: #0F1B33; border: 1px solid #1E3A6B; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" aria-hidden="true"><path d="M9 7V3M15 7V3M7 7h10v5a5 5 0 01-10 0zM12 17v4"/></svg></span>
+<div style="min-width: 0"><h1 style="margin: 0 0 4px; font-size: 22px; font-weight: 600">{{integTitle}}</h1><p style="margin: 0; color: #A3A3A3">Conecte checkout, Meta Ads e o script da página pra começar a coletar vendas e jornadas.</p></div>
+</div>
+<div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start">
+<section aria-label="Checklist de configuração" style="flex: 1 1 320px; min-width: 0; background: #111111; border: 1px solid #262626; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><h2 style="margin: 0; font-size: 15px; font-weight: 600">Checklist de configuração</h2><span class="sk-num" style="font-size: 12px; color: #A3A3A3">{{doneText}}</span></div>
+<div style="height: 6px; background: #1F1F1F; border-radius: 3px; margin-bottom: 6px"><div style="{{doneBar}}"></div></div>
+<template data-k="for" list="{{steps}}" as="s" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 12px; background: #0D0D0D; border: 1px solid #1F1F1F; border-radius: 12px; padding: 10px 12px">
+<span style="width: 34px; height: 34px; flex: none; border-radius: 9px; border: 1px solid #262626; display: flex; align-items: center; justify-content: center; color: #A3A3A3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{s.icon}}"/></svg></span>
+<span style="flex: 1 1 auto; font-weight: 500">{{s.label}}</span>
+<span style="{{s.badge}}">{{s.status}}</span>
+</div>
+</template>
+</section>
+<div style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section aria-label="Gateways de pagamento" style="background: #111111; border: 1px solid #262626; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Gateways de pagamento</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 10px">
+<template data-k="for" list="{{gateways}}" as="g" hint-placeholder-count="6">
+<button class="sk-btn" onClick="{{g.toggle}}" aria-expanded="{{g.expanded}}" style="{{g.style}}">
+<span style="width: 34px; height: 34px; flex: none; border-radius: 9px; background: #1C1C1C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700">{{g.initial}}</span>
+<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; text-align: left"><span style="font-weight: 600; color: #FFFFFF">{{g.name}}</span><span style="{{g.badge}}">{{g.status}}</span></span>
+<span aria-hidden="true" style="color: #6B6B6B">{{g.chev}}</span>
+</button>
+</template>
+</div>
+<template data-k="if" value="{{gwOpen}}" hint-placeholder-val="{{ false }}">
+<div style="background: #0D0D0D; border: 1px solid #1E3A6B; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 12px; color: #A3A3A3">{{gwHelp}}</span>
+<div style="display: flex; gap: 8px; align-items: center; background: #0A0A0A; border: 1px solid #262626; border-radius: 8px; padding: 6px 6px 6px 10px">
+<code style="flex: 1 1 auto; min-width: 0; font-size: 12px; color: #A3A3A3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{gwUrl}}</code>
+<button class="sk-btn" onClick="{{copyGw}}" style="font: inherit; font-size: 12px; flex: none; border: 0; border-radius: 6px; padding: 0 12px; min-height: 34px; background: #262626; color: #FFFFFF; cursor: pointer">{{gwCopyLabel}}</button>
+</div>
+</div>
+</template>
+</section>
+<div style="display: flex; gap: 16px; flex-wrap: wrap">
+<section aria-label="Meta Ads" style="flex: 1 1 260px; min-width: 0; background: #111111; border: 1px solid #262626; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Meta Ads</h2>
+<div style="display: flex; gap: 12px; align-items: flex-start"><span style="width: 44px; height: 44px; flex: none; border-radius: 10px; border: 1px solid #262626; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg></span><div><div style="font-weight: 600; color: {{metaColor}}">{{metaStatus}}</div><div style="font-size: 12px; color: #A3A3A3; line-height: 1.5">{{metaInfo}}</div></div></div>
+<button class="sk-btn" style="font: inherit; font-weight: 600; border: 0; border-radius: 10px; min-height: 44px; background: {{metaBtnBg}}; color: #FFFFFF; cursor: pointer">{{metaBtn}}</button>
+</section>
+<section aria-label="Últimos eventos recebidos" style="flex: 1.3 1 300px; min-width: 0; background: #111111; border: 1px solid #262626; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Últimos eventos recebidos</h2>
+<template data-k="if" value="{{hasEvents}}" hint-placeholder-val="{{ false }}">
+<template data-k="for" list="{{events}}" as="e" hint-placeholder-count="4">
+<div class="sk-num" style="display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #1A1A1A; font-size: 12px"><span title="Horário de Brasília" style="color: #6B6B6B; width: 40px">{{e.time}}</span><span style="flex: 1 1 auto; min-width: 0">{{e.ev}} <span style="color: #6B6B6B">· {{e.ad}}</span></span><span style="{{e.badge}}">{{e.status}}</span></div>
+</template>
+</template>
+<template data-k="if" value="{{noEvents}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 8px; text-align: center">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6B6B6B" stroke-width="1.6" aria-hidden="true"><path d="M3 13l3-8h12l3 8v6H3zM3 13h5l1 2h6l1-2h5"/></svg>
+<span style="font-weight: 600">Nenhum evento recebido</span>
+<span style="font-size: 12px; color: #A3A3A3; line-height: 1.5">Os eventos aparecem aqui depois de conectar um gateway e instalar o script.</span>
+</div>
+</template>
+</section>
+</div>
+</div>
+</div>
+<section aria-label="Ferramentas" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px">
+<div style="background: #111111; border: 1px solid #262626; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Script da página + UTMs</h2>
+<span style="font-size: 12px; color: #A3A3A3">No &lt;head&gt; de cada página de vendas (endereço de exemplo):</span>
+<code style="display: block; background: #0A0A0A; border: 1px solid #262626; border-radius: 8px; padding: 10px; font-size: 11px; color: #A3A3A3; overflow-x: auto; white-space: nowrap">&lt;script src="https://app.skaevvn.com/t.js" defer&gt;&lt;/script&gt;</code>
+<span style="font-size: 12px; color: #A3A3A3">Nos parâmetros de URL de cada anúncio:</span>
+<code style="display: block; background: #0A0A0A; border: 1px solid #262626; border-radius: 8px; padding: 10px; font-size: 11px; color: #A3A3A3; overflow-x: auto; white-space: nowrap">utm_source=meta&amp;utm_campaign={{campaignTag}}&amp;utm_content={{adTag}}</code>
+</div>
+<div style="background: #111111; border: 1px solid #262626; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h2 style="margin: 0; font-size: 15px; font-weight: 600">API de Conversões</h2><span style="{{capiBadge}}">{{capiStatus}}</span></div>
+<span style="font-size: 12px; color: #A3A3A3; line-height: 1.5">Cada venda aprovada vai do servidor direto pra Meta, sem depender do navegador.</span>
+<div class="sk-num" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<template data-k="for" list="{{capiStats}}" as="c" hint-placeholder-count="4"><div style="background: #0D0D0D; border: 1px solid #1F1F1F; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #A3A3A3">{{c.label}}</span><span style="font-weight: 600">{{c.value}}</span></div></template>
+</div>
+</div>
+<div style="background: #111111; border: 1px solid #262626; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h2 style="margin: 0; font-size: 15px; font-weight: 600">Claude (MCP)</h2><span style="font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #26262688; color: #A3A3A3">Pendente</span></div>
+<span style="font-size: 12px; color: #A3A3A3; line-height: 1.5">O Claude consulta seus dados pelo chat. Somente leitura, protegido por chave.</span>
+<div style="display: flex; gap: 8px; align-items: center; background: #0A0A0A; border: 1px solid #262626; border-radius: 8px; padding: 6px 6px 6px 10px"><code style="flex: 1 1 auto; min-width: 0; font-size: 11px; color: #A3A3A3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">https://app.skaevvn.com/api/mcp</code><button class="sk-btn" onClick="{{copyMcp}}" style="font: inherit; font-size: 12px; flex: none; border: 0; border-radius: 6px; padding: 0 12px; min-height: 34px; background: #262626; color: #FFFFFF; cursor: pointer">{{mcpCopyLabel}}</button></div>
+</div>
+</section>
+</div>
+</template>
+
+</div>
+
+<nav class="sk-mob" aria-label="Navegação" style="position: fixed; left: 14px; right: 14px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 50; background: rgba(28,28,28,0.55); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); border: 1px solid rgba(255,255,255,0.09); border-radius: 999px; box-shadow: 0 12px 40px rgba(0,0,0,0.55); padding: 6px; justify-content: space-between; gap: 2px">
+<template data-k="for" list="{{tabs}}" as="t" hint-placeholder-count="5">
+<button class="sk-btn" aria-label="{{t.label}}" aria-current="{{t.cur}}" onClick="{{t.go}}" style="{{t.mob}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{t.icon}}"/></svg><span>{{t.short}}</span></button>
+</template>
+</nav>
+</div>
+</template>
+<script>(function () {
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function lookup(path, scope) {
+    path = path.trim();
+    if (path === 'true') return true; if (path === 'false') return false; if (path === 'null') return null;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+    if (/^'.*'$|^".*"$/.test(path)) return path.slice(1, -1);
+    var parts = path.split('.'), v = scope;
+    for (var i = 0; i < parts.length; i++) { if (v == null) return undefined; v = v[parts[i]]; }
+    return v;
+  }
+  var WHOLE = /^\s*\{\{([^}]+)\}\}\s*$/, ANY = /\{\{([^}]+)\}\}/g;
+  function interp(str, scope) { return str.replace(ANY, function (_, p) { var v = lookup(p, scope); return v == null ? '' : String(v); }); }
+  function attrVal(str, scope) { var m = str.match(WHOLE); return m ? lookup(m[1], scope) : interp(str, scope); }
+  function child(scope, extra) { var s = Object.create(scope); for (var k in extra) s[k] = extra[k]; return s; }
+  // template node -> list of vnodes
+  function build(node, scope, out) {
+    if (node.nodeType === 3) { out.push({ text: interp(node.nodeValue, scope) }); return; }
+    if (node.nodeType !== 1) return;
+    if (node.tagName === 'TEMPLATE' && node.dataset.k) {
+      var kind = node.dataset.k, kids = node.content.childNodes;
+      if (kind === 'if') { if (attrVal(node.getAttribute('value') || '', scope)) for (var i = 0; i < kids.length; i++) build(kids[i], scope, out); return; }
+      var list = attrVal(node.getAttribute('list') || '', scope) || [], as = node.getAttribute('as') || 'item';
+      for (var j = 0; j < list.length; j++) { var ex = { $index: j }; ex[as] = list[j]; var sc = child(scope, ex); for (var q = 0; q < kids.length; q++) build(kids[q], sc, out); }
+      return;
+    }
+    var v = { tag: node.localName, ns: node.namespaceURI, attrs: {}, ev: {}, kids: [] };
+    var names = node.getAttributeNames();
+    for (var a = 0; a < names.length; a++) {
+      var n = names[a], raw = node.getAttribute(n);
+      if (/^on[a-z]+$/i.test(n)) { var fn = attrVal(raw, scope); if (typeof fn === 'function') v.ev[n.slice(2).toLowerCase()] = fn; continue; }
+      if (n.indexOf('hint-') === 0) continue;
+      v.attrs[n] = attrVal(raw, scope);
+    }
+    var src = node.tagName === 'TEMPLATE' ? node.content.childNodes : node.childNodes;
+    for (var c = 0; c < src.length; c++) build(src[c], scope, v.kids);
+    out.push(v);
+  }
+  function create(v) {
+    if (v.text !== undefined) return document.createTextNode(v.text);
+    var el = v.ns === SVGNS ? document.createElementNS(SVGNS, v.tag) : document.createElement(v.tag);
+    el.__h = {}; setAttrs(el, {}, v.attrs); setEv(el, v.ev);
+    for (var i = 0; i < v.kids.length; i++) el.appendChild(create(v.kids[i]));
+    el.__v = v; return el;
+  }
+  function setAttrs(el, old, nw) {
+    for (var k in old) if (!(k in nw)) el.removeAttribute(k);
+    for (var n in nw) {
+      var val = nw[n];
+      if (old[n] === val && n !== 'value') continue;
+      if (val === false || val == null) { el.removeAttribute(n); continue; }
+      if (val === true) val = n.indexOf('aria-') === 0 ? 'true' : '';
+      el.setAttribute(n, String(val));
+      if (n === 'value' && 'value' in el && el.value !== String(val)) el.value = String(val);
+    }
+  }
+  function setEv(el, ev) {
+    el.__h = el.__h || {};
+    for (var t in ev) { if (!el.__h[t]) el.addEventListener(t, (function (type) { return function (e) { var f = el.__h[type]; if (f) f(e); }; })(t)); }
+    for (var o in el.__h) if (!ev[o]) el.__h[o] = null;
+    for (var k in ev) el.__h[k] = ev[k];
+  }
+  function patchKids(parent, oldK, newK) {
+    var nodes = parent.childNodes, i;
+    for (i = 0; i < newK.length; i++) {
+      var o = oldK[i], n = newK[i], el = nodes[i];
+      if (!o || !el) { parent.appendChild(create(n)); continue; }
+      if (o.text !== undefined || n.text !== undefined || o.tag !== n.tag || o.ns !== n.ns) {
+        if (o.text !== undefined && n.text !== undefined) { if (o.text !== n.text) el.nodeValue = n.text; continue; }
+        parent.replaceChild(create(n), el); continue;
+      }
+      setAttrs(el, o.attrs, n.attrs); setEv(el, n.ev); patchKids(el, o.kids, n.kids); el.__v = n;
+    }
+    while (parent.childNodes.length > newK.length) parent.removeChild(parent.lastChild);
+  }
+  window.DCLogic = function DCLogic(props) { this.props = props || {}; this.state = this.state || null; };
+  DCLogic.prototype.setState = function (patch, cb) {
+    if (typeof patch === 'function') patch = patch(this.state || {}, this.props);
+    this.state = Object.assign({}, this.state || {}, patch || {});
+    this.__render(); if (cb) cb.call(this);
+  };
+  DCLogic.prototype.forceUpdate = function (cb) { this.__render(); if (cb) cb.call(this); };
+  window.__bootDC = function (Comp, props, tpl, mount) {
+    var inst = new Comp(props); inst.props = props;
+    var old = [];
+    inst.__render = function () {
+      var vals = inst.renderVals() || {}, out = [];
+      var kids = tpl.content.childNodes;
+      for (var i = 0; i < kids.length; i++) build(kids[i], vals, out);
+      patchKids(mount, old, out); old = out;
+    };
+    inst.__render();
+    if (inst.componentDidMount) inst.componentDidMount();
+  };
+})();
+</script>
+<script>
+
+class Component extends DCLogic {
+  componentDidMount() {
+    this._tick = setInterval(() => this.forceUpdate(), 30000);
+    this._out = (e) => { if (this.state && this.state.dd && !(e.target.closest && e.target.closest('.sk-dd'))) this.setState({ dd: null }); };
+    try { document.addEventListener('pointerdown', this._out, true); } catch (e) {}
+  }
+  componentWillUnmount() { if (this._tick) clearInterval(this._tick); try { document.removeEventListener('pointerdown', this._out, true); } catch (e) {} }
+  set(patch) {
+    const s = this.state || {};
+    for (const k in patch) { if (s[k] !== patch[k]) { this.setState(patch); return; } }
+  }
+  renderVals() {
+    const S = this.state || {};
+    const acc = this.props.accent ?? '#3B82F6';
+    const T = Number(this.props.ticket ?? 37.9);
+    const empate = Number(this.props.cpaEmpate ?? 35.3);
+    const cambio = Number(this.props.cambio ?? 5.43) || 5.43;
+    const demo = !!S.demo;
+    const view = S.view || 'overview';
+    const nf = (v, d) => v.toFixed(d).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    const brl = (v) => 'R$ ' + nf(v, 2);
+    const usd = (v) => 'US$ ' + nf(v / cambio, 2);
+    const usdOr = (v) => v == null ? '—' : usd(v);
+    const TZ = 'America/Sao_Paulo';
+    const horaBR = new Date().toLocaleTimeString('pt-BR', { timeZone: TZ, hour: '2-digit', minute: '2-digit' });
+    const cambioText = 'R$ ' + nf(cambio, 2);
+    const fxKey = S.fx || null;
+    const fx = (key) => ({ open: fxKey === key, enter: () => this.set({ fx: key }), leave: () => this.set({ fx: null }) });
+    const fxText = 'Câmbio usado: US$ 1 = ' + cambioText + ' (o mesmo do BM). Mudou a cotação? Ajuste em Tweaks.';
+    const fxBase = 'position:absolute;z-index:30;width:max-content;max-width:min(240px,70vw);box-sizing:border-box;background:#161616;border:1px solid #2A2A2A;border-radius:10px;padding:10px 12px;box-shadow:0 12px 32px rgba(0,0,0,0.6);font-size:12px;line-height:1.45;color:#EDEDED;white-space:normal;pointer-events:none;';
+    const fxTip = fxBase + 'left:0;bottom:calc(100% + 8px)', fxTipHead = fxBase + 'right:0;top:calc(100% + 8px)';
+    const int = (v) => nf(v, 0);
+    const pct = (a, b) => b > 0 ? nf(a / b * 100, 1) + '%' : '—';
+    const pill = (c) => 'font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px;white-space:nowrap;background:' + c + '22;color:' + c;
+    const go = (v) => () => { this.setState({ view: v }); try { window.scrollTo(0, 0); } catch (e) {} };
+
+    // ---- Dados: zero por padrão; demonstração só quando ligada ----
+    const rawAds = demo ? [
+      { name: 'ad2', spend: 4280, direct: 186, assist: 102, hours: 160 },
+      { name: 'ad9', spend: 2100, direct: 56, assist: 31, hours: 120 },
+      { name: 'ad7', spend: 980, direct: 41, assist: 76, hours: 120 },
+      { name: 'ad5', spend: 3530, direct: 45, assist: 38, hours: 140 },
+      { name: 'ad3', spend: 95, direct: 2, assist: 65, hours: 30 }
+    ] : [];
+    const semOrigem = demo ? 3 : 0, bumps = demo ? 61 : 0, bumpPrice = 14.9;
+    const gasto = rawAds.reduce((s, a) => s + a.spend, 0);
+    const vendas = rawAds.reduce((s, a) => s + a.direct, 0) + semOrigem;
+    const fat = vendas * T + bumps * bumpPrice;
+    const lucro = fat - gasto;
+    const steps5 = demo ? [182400, 6420, 4880, 1210, vendas] : [0, 0, 0, 0, 0];
+    const perDay = demo ? [38, 44, 41, 47, 52, 49, 62] : [0, 0, 0, 0, 0, 0, 0];
+    const has = vendas > 0;
+
+    // ---- Classificação dos anúncios ----
+    const cats = {
+      controle: { name: 'Controle', c: '#60A5FA', desc: '10% ou mais da verba da semana com CPA abaixo do empate. Benchmark: não mexer.' },
+      potencial: { name: 'Potencial', c: '#4ADE80', desc: 'Gasta bem, abaixo de 10% da verba, com CPA abaixo do empate. Base das variações.' },
+      neutro: { name: 'Neutro', c: '#D4D4D4', desc: 'Empata (até 20% acima do empate). Mexer na copy, manter o gancho visual.' },
+      deficitario: { name: 'Deficitário', c: '#FB923C', desc: 'Gastou e deu negativo. Pausar só depois da janela de leitura.' },
+      leitura: { name: 'Em leitura', c: '#C4B5FD', desc: 'Menos de 48 h ou menos de 3 tickets gastos. Não desligar ainda.' }
+    };
+    const classify = (a) => {
+      const cpa = a.direct > 0 ? a.spend / a.direct : Infinity;
+      if (a.hours < 48 || a.spend < T * 3) return 'leitura';
+      if (cpa <= empate && gasto > 0 && a.spend / gasto >= 0.10) return 'controle';
+      if (cpa <= empate) return 'potencial';
+      if (cpa <= empate * 1.2) return 'neutro';
+      return 'deficitario';
+    };
+    const selAdName = S.selAd || (rawAds[0] && rawAds[0].name);
+    const maxAttr = Math.max(1, ...rawAds.map((a) => Math.max(a.direct, a.assist)));
+    const ads = rawAds.map((a, i) => {
+      const k = classify(a), cpa = a.direct > 0 ? a.spend / a.direct : null, on = a.name === selAdName;
+      const roas = a.spend > 0 ? (a.direct * T) / a.spend : 0;
+      const bd = on ? '1px solid ' + acc : '1px solid transparent';
+      const cell = 'padding:12px 8px;border-top:' + bd + ';border-bottom:' + bd + ';background:' + (on ? '#0F1B33' : '#0D0D0D');
+      return { name: a.name, direct: int(a.direct), assist: int(a.assist), spendText: brl(a.spend), spendUsd: usd(a.spend), cpaText: cpa == null ? '—' : brl(cpa), cpaUsd: usdOr(cpa), roasText: nf(roas, 2),
+        badge: cats[k].name, badgeStyle: pill(cats[k].c), desc: cats[k].desc, pressed: on ? 'true' : 'false',
+        pick: () => this.set({ selAd: a.name }), rowStyle: 'cursor:pointer',
+        cell, cellCpa: cell + ';color:' + (cpa == null ? '#A3A3A3' : (cpa <= empate ? '#4ADE80' : '#F87171')),
+        cellFirst: cell + ';padding-left:12px;border-left:' + bd + ';border-radius:10px 0 0 10px', cellLast: cell + ';border-right:' + bd + ';border-radius:0 10px 10px 0',
+        mobStyle: 'font:inherit;color:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:12px;padding:14px 16px;border-radius:14px;background:' + (on ? '#0F1B33' : '#111111') + ';border:1px solid ' + (on ? acc : '#262626'),
+        barDirect: 'height:8px;border-radius:4px;background:' + acc + ';width:' + Math.round(a.direct / maxAttr * 100) + '%',
+        barAssist: 'height:8px;border-radius:4px;background:#93B4E8;width:' + Math.round(a.assist / maxAttr * 100) + '%' };
+    });
+    const selAd = ads.find((a) => a.name === selAdName) || { name: '—', badge: '', badgeStyle: 'display:none', direct: '0', assist: '0', spendText: '—', spendUsd: '', cpaText: '—', cpaUsd: '', roasText: '—', desc: '', barDirect: '', barAssist: '' };
+    const legend = ['controle', 'potencial', 'neutro', 'deficitario', 'leitura'].map((k) => ({ name: cats[k].name, desc: cats[k].desc, style: pill(cats[k].c) + ';cursor:help' }));
+    const legendHelp = 'Empate ' + brl(empate) + ' · ' + usd(empate) + '. Nenhum anúncio é julgado antes de 48 h ou ' + brl(T * 3) + ' gastos (3 tickets).';
+
+    // ---- Indicadores ----
+    const byAd = (kind) => {
+      if (!has) return [];
+      const rows = rawAds.map((a) => ({ name: a.name, v: kind === 'vendas' ? a.direct : kind === 'fat' ? a.direct * T : a.direct * T - a.spend }));
+      if (kind !== 'lucro') rows.push({ name: 'Sem origem', v: kind === 'vendas' ? semOrigem : semOrigem * T });
+      const m = Math.max(1, ...rows.map((r) => Math.abs(r.v)));
+      return rows.map((r) => ({ name: r.name, text: kind === 'vendas' ? int(r.v) + ' vendas' : brl(r.v) + ' · ' + usd(r.v),
+        bar: 'height:4px;border-radius:2px;width:' + Math.round(Math.abs(r.v) / m * 100) + '%;background:' + (r.v < 0 ? '#F87171' : acc) }));
+    };
+    const tipTitle = (l) => has ? l + ' por anúncio (último clique)' : 'Nenhuma venda ainda. Quando entrar, aparece aqui de qual anúncio veio.';
+    const hov = S.hover || null;
+    const trendC = has ? acc : '#404040';
+    const big = (label, value, hl, kind, num) => {
+      const tip = kind ? byAd(kind) : null, open = !!tip && hov === label;
+      return { label, value, isMoney: num != null, usd: usdOr(num), fx: fx('b-' + label + '-' + (kind ? 'k' : 's')), hasTip: !!tip, open, tip: tip || [], tipTitle: tipTitle(label), trend: trendC, labelColor: hl ? '#BFD4F6' : '#A3A3A3',
+        card: 'position:relative;flex:1 1 170px;min-width:0;outline:none;box-sizing:border-box;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;' + (kind ? 'cursor:help;' : '') + (hl ? 'background:#0F1B33;border:1px solid ' + acc + ';box-shadow:0 0 24px rgba(59,130,246,0.18)' : 'background:#111111;border:1px solid ' + (open ? '#3A3A3A' : '#262626')),
+        enter: () => kind && this.set({ hover: label }), leave: () => this.set({ hover: null }),
+        tap: () => this.set({ hover: hov === label ? null : label }), expanded: open ? 'true' : 'false',
+        row: 'font:inherit;color:inherit;width:100%;cursor:pointer;display:flex;flex-direction:column;align-items:stretch;padding:14px 16px;border-radius:12px;' + (hl ? 'background:#0F1B33;border:1px solid ' + acc : 'background:#111111;border:1px solid #262626') };
+    };
+    const vFat = brl(fat), vLucro = brl(lucro), vVendas = int(vendas), vRoas = gasto > 0 ? nf(fat / gasto, 2) : '—';
+    const vGasto = brl(gasto), vCpa = vendas > 0 && gasto > 0 ? brl(gasto / vendas) : '—';
+    const cpaV = vendas > 0 && gasto > 0 ? gasto / vendas : null;
+    const topKpis = [big('Faturamento', vFat, false, 'fat', fat), big('Lucro', vLucro, true, 'lucro', lucro), big('Vendas', vVendas, false, 'vendas'), big('ROAS', vRoas, false, null)];
+    const mobKpis = [big('Faturamento', vFat, false, 'fat', fat), big('Lucro', vLucro, true, 'lucro', lucro), big('Vendas', vVendas, false, 'vendas'), big('ROAS', vRoas, false, null)];
+    const strip6 = [big('Faturamento', vFat, false, undefined, fat), big('Gasto', vGasto, false, undefined, gasto), big('Lucro', vLucro, true, undefined, lucro), big('ROAS', vRoas), big('Vendas', vVendas), big('CPA', vCpa, false, undefined, cpaV)];
+    const strip = view === 'anuncios' ? [strip6[0], strip6[2], strip6[4], strip6[3]] : strip6;
+    const cpaN = vendas > 0 && gasto > 0 ? gasto / vendas : null, icN = steps5[3] > 0 && gasto > 0 ? gasto / steps5[3] : null;
+    const judge = (v, lim) => v == null ? '#EDEDED' : (v <= lim ? '#4ADE80' : '#F87171');
+    const miniKpis = [
+      { label: 'CPA', value: vCpa, color: judge(cpaN, empate), note: 'Empate ' + brl(empate) + ' · ' + usd(empate), isMoney: cpaN != null, usd: usdOr(cpaN), fx: fx('m-cpa') },
+      { label: 'Custo por IC', value: icN == null ? '—' : brl(icN), color: judge(icN, T * 0.1), note: 'Meta ≤ ' + brl(T * 0.1) + ' · ' + usd(T * 0.1) + ' (10% do ticket)', isMoney: icN != null, usd: usdOr(icN), fx: fx('m-ic') },
+      { label: 'Gasto em anúncios', value: vGasto, color: '#EDEDED', note: 'Valor cobrado no BM (US$)', isMoney: true, usd: usd(gasto), fx: fx('m-gasto') },
+      { label: 'Checkout → venda', value: pct(steps5[4], steps5[3]), color: '#EDEDED', note: 'Vendas ÷ checkouts iniciados' },
+      { label: 'Tempo até comprar', value: has ? '2,4 dias' : '—', color: '#EDEDED', note: 'Média do 1º acesso à compra' },
+      { label: 'Ticket médio', value: vendas > 0 ? brl(fat / vendas) : '—', color: '#EDEDED', note: 'Com order bump', isMoney: vendas > 0, usd: vendas > 0 ? usd(fat / vendas) : '—', fx: fx('m-ticket') }
+    ];
+
+    // ---- Gráfico de vendas por dia ----
+    const pmax = Math.max(...perDay), top = pmax > 0 ? Math.ceil(pmax / 10) * 10 : 4;
+    const line = (H) => perDay.map((v, i) => (i ? 'L' : 'M') + (i * 100) + ' ' + (H - 2 - v / top * (H - 8)).toFixed(1)).join(' ');
+    const days = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
+    const chartTicks = [top, top * 0.75, top * 0.5, top * 0.25, 0].map((v) => nf(v, 0));
+
+    // ---- Funil ----
+    const flabels = ['Impressões', 'Cliques no anúncio', 'Visitas à página', 'Checkout iniciado', 'Vendas aprovadas'];
+    const lg = (v) => v > 0 ? Math.log10(v + 1) : 0, l0 = lg(steps5[0]) || 1;
+    const half = steps5.map((v) => steps5[0] > 0 ? Math.max(4, 70 * lg(v) / l0) : 3);
+    const xs = [100, 300, 500, 700, 900];
+    const pts = [[0, half[0]], ...xs.map((x, i) => [x, half[i]]), [1000, half[4]]];
+    let topP = 'M' + pts[0][0] + ' ' + (85 - pts[0][1]), botP = '';
+    for (let i = 1; i < pts.length; i++) { const [xa, ha] = pts[i - 1], [xb, hb] = pts[i], mx = (xa + xb) / 2; topP += ' C' + mx + ' ' + (85 - ha) + ' ' + mx + ' ' + (85 - hb) + ' ' + xb + ' ' + (85 - hb); }
+    botP = ' L' + pts[pts.length - 1][0] + ' ' + (85 + pts[pts.length - 1][1]);
+    for (let i = pts.length - 1; i > 0; i--) { const [xa, ha] = pts[i], [xb, hb] = pts[i - 1], mx = (xa + xb) / 2; botP += ' C' + mx + ' ' + (85 + ha) + ' ' + mx + ' ' + (85 + hb) + ' ' + xb + ' ' + (85 + hb); }
+    const bandPath = topP + botP + ' Z';
+    const unit = ['CPM', 'por clique', 'por visita', 'por checkout', 'por venda'];
+    const costOf = (v, i) => gasto > 0 && v > 0 ? (i === 0 ? gasto / v * 1000 : gasto / v) : null;
+    const funnel = steps5.map((v, i) => ({ label: flabels[i], value: int(v),
+      hasCr: i === 2, cr: pct(steps5[2], steps5[1]), crColor: steps5[1] > 0 ? (steps5[2] / steps5[1] >= 0.7 ? '#4ADE80' : '#FBBF24') : '#6B6B6B',
+      cost: (i === 0 ? 'CPM ' : '') + (costOf(v, i) == null ? '—' : brl(costOf(v, i))) + (i ? ' ' + unit[i] : ''),
+      costTitle: costOf(v, i) == null ? 'Sem gasto ainda' : (i === 0 ? 'Custo por mil impressões: ' : 'Custo ' + unit[i] + ': ') + brl(costOf(v, i)) + ' · ' + usd(costOf(v, i)), rate: i ? pct(v, steps5[i - 1]) : '', hasRate: i > 0,
+      dot: 'position:absolute;top:50%;left:' + (10 + i * 20) + '%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:999px;background:#0A0A0A;border:2px solid ' + (has ? '#93C5FD' : '#404040') + (has ? ';box-shadow:0 0 12px rgba(96,165,250,0.8)' : ''),
+      dotM: 'width:20px;height:20px;flex:none;box-sizing:border-box;border-radius:999px;border:2px solid ' + (i === 4 && has ? acc : '#3B5B8F') + ';background:#0A0A0A',
+      rowM: 'flex:1 1 auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 16px;border-radius:12px;' + (i === 4 ? 'background:#0F1B33;border:1px solid ' + acc : 'background:#111111;border:1px solid #262626') }));
+    const rates = steps5.slice(1).map((v, i) => ({ value: pct(v, steps5[i]), title: flabels[i + 1] + ' ÷ ' + flabels[i],
+      style: 'position:absolute;top:50%;left:' + (20 + i * 20) + '%;transform:translate(-50%,-50%);border:1px solid #262626;background:#0D0D0D;border-radius:999px;padding:8px 18px;font-weight:600;font-size:15px;white-space:nowrap' }));
+    const mini = [['Visitas', 2], ['Checkout', 3], ['Vendas', 4]];
+    const funnelMini = mini.map(([l, i], j) => ({ label: l, value: int(steps5[i]), arrow: j < 2, labelColor: j === 2 ? '#BFD4F6' : '#A3A3A3',
+      style: 'flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:12px;' + (j === 2 ? 'background:#0F1B33;border:1px solid ' + acc : 'background:#0D0D0D;border:1px solid #262626') }));
+
+    // ---- Jornadas ----
+    const rawSales = demo ? [
+      { id: 's1', email: '*******@gmail.com', date: '07/12 · 22:47', path: ['ad3', 'ad7', 'ad2'], acessos: 11, dias: '6 dias', bump: 1 },
+      { id: 's2', email: '****@hotmail.com', date: '07/12 · 21:10', path: ['ad2'], acessos: 1, dias: 'mesma hora', bump: 0 },
+      { id: 's3', email: '*****@gmail.com', date: '07/12 · 20:58', path: [], acessos: null, dias: null, bump: 0 }
+    ] : [];
+    const selId = S.selSale || (rawSales[0] && rawSales[0].id);
+    const sales = rawSales.map((s) => { const on = s.id === selId; return { title: s.path.length ? s.email : 'Sem jornada', sub: s.path.length ? s.date : s.email + ' · ' + s.date,
+      pressed: on ? 'true' : 'false', pick: () => this.set({ selSale: s.id }),
+      style: 'font:inherit;width:100%;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;color:' + (on ? '#93C5FD' : '#A3A3A3') + ';background:' + (on ? '#0F1B33' : '#0D0D0D') + ';border:1px solid ' + (on ? acc : '#262626') }; });
+    const cur = rawSales.find((s) => s.id === selId);
+    const adIcon = 'M3 11l15-6v14L3 13zM7 13v5', okIcon = 'M5 12l5 5L20 7', qIcon = 'M9 9a3 3 0 115 2c-1 .6-2 1.2-2 2.5M12 17h.01';
+    const nodeBase = 'display:flex;align-items:center;gap:8px;border-radius:12px;font-weight:600;white-space:nowrap;';
+    const mk = (name, kind, last) => {
+      const s = kind === 'sale' ? 'background:#1D4ED8;border:1.5px solid #60A5FA;color:#FFFFFF;box-shadow:0 0 22px rgba(59,130,246,0.55)'
+        : kind === 'none' ? 'background:#111111;border:1.5px dashed #525252;color:#A3A3A3'
+        : 'background:#0B1426;border:1.5px solid ' + acc + ';color:#FFFFFF;box-shadow:0 0 16px rgba(59,130,246,0.35)';
+      return { name, arrow: !last, icon: kind === 'sale' ? okIcon : kind === 'none' ? qIcon : adIcon,
+        style: nodeBase + 'padding:12px 14px;font-size:14px;' + s, styleV: nodeBase + 'padding:10px 18px;font-size:14px;min-width:150px;justify-content:center;box-sizing:border-box;' + s };
+    };
+    const nodes = !cur ? [] : (cur.path.length ? cur.path.map((n) => mk(n, 'ad', false)) : [mk('Origem indisponível', 'none', false)]).concat([mk('Venda aprovada', 'sale', true)]);
+    const uniq = cur ? cur.path.filter((n, i, a) => a.lastIndexOf(n) === i) : [];
+    const last = cur && cur.path.length ? cur.path[cur.path.length - 1] : null;
+    const attr = !cur ? [] : cur.path.length ? [{ name: last, type: 'Direta', badge: 'font-size:12px;font-weight:600;padding:4px 12px;border-radius:8px;background:' + acc + ';color:#FFFFFF' }]
+      .concat(uniq.filter((n) => n !== last).map((n) => ({ name: n, type: 'Assistida', badge: 'font-size:12px;padding:4px 12px;border-radius:8px;background:#1F1F1F;color:#D4D4D4' })))
+      : [{ name: 'Sem origem identificada', type: 'Sem jornada', badge: pill('#FBBF24') }];
+    const sel = cur ? { email: cur.email, date: cur.date, acessos: cur.acessos == null ? '—' : String(cur.acessos), dias: cur.dias || '—',
+      bump: cur.bump ? '+' + cur.bump + ' order bump' : 'Sem order bump', bumpShort: cur.bump ? '+' + cur.bump : '0', attr } : { email: '', date: '', acessos: '—', dias: '—', bump: '', bumpShort: '0', attr: [] };
+    const z = S.zoom || 1;
+    const zoomStyle = 'display:flex;align-items:center;gap:6px;transform:scale(' + z + ');transform-origin:center;transition:transform .2s';
+    const s1 = rawSales[0];
+    const lastNodes = s1 ? s1.path.map((n) => ({ name: n, arrow: true, style: 'display:inline-flex;align-items:center;padding:8px 14px;border-radius:10px;font-weight:600;background:#0B1426;border:1px solid ' + acc }))
+      .concat([{ name: 'Venda aprovada', arrow: false, style: 'display:inline-flex;align-items:center;padding:8px 14px;border-radius:10px;font-weight:600;background:#1D4ED8;color:#FFFFFF;border:1px solid #60A5FA' }]) : [];
+    const lastMeta = s1 ? s1.email + ' · ' + s1.date + ' · ' + s1.acessos + ' acessos · ' + s1.dias + ' até comprar' : '';
+
+    // ---- Integrações ----
+    const ok = (b) => b ? { status: 'Concluído', badge: pill('#4ADE80') } : { status: 'Pendente', badge: 'font-size:12px;padding:4px 10px;border-radius:999px;background:#262626;color:#D4D4D4' };
+    const stepDefs = [['Script', 'M8 8l-4 4 4 4M16 8l4 4-4 4', demo], ['UTMs', 'M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1', demo], ['Webhook', 'M12 3v6M6 21a3 3 0 110-6h12a3 3 0 110 6M12 9l-4 6M12 9l4 6', demo],
+      ['Meta Ads', 'M4 15c2-8 5-8 8 0s6 8 8 0', demo], ['API de Conversões', 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5', false], ['Claude MCP', 'M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4', false]];
+    const steps = stepDefs.map(([label, icon, d]) => ({ label, icon, ...ok(d) }));
+    const done = steps.filter((s) => s.status === 'Concluído').length;
+    const gwOpenName = S.gw || null;
+    const gateways = ['Wiapy', 'Kiwify', 'Hotmart', 'Cakto', 'Ticto', 'Perfect Pay'].map((name) => {
+      const con = demo && name === 'Wiapy', open = gwOpenName === name;
+      return { name, initial: name[0], status: con ? 'Conectado' : 'Desconectado', badge: con ? pill('#4ADE80') + ';align-self:flex-start' : 'font-size:11px;padding:3px 10px;border-radius:999px;background:#1F1F1F;color:#A3A3A3;align-self:flex-start',
+        expanded: open ? 'true' : 'false', chev: open ? '⌃' : '›', toggle: () => this.setState({ gw: open ? null : name, copied: false }),
+        style: 'font:inherit;color:inherit;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;min-height:64px;background:#0D0D0D;border:1px solid ' + (open ? acc : '#262626') };
+    });
+    const gwSlug = gwOpenName ? gwOpenName.toLowerCase().replace(/\s+/g, '') : '';
+    const gwUrl = 'https://app.skaevvn.com/api/webhook/' + gwSlug;
+    const events = demo ? [
+      { time: '22:47', ev: 'Venda aprovada + bump', ad: 'ad2', status: '200 OK', c: '#4ADE80' },
+      { time: '22:41', ev: 'Pix gerado', ad: 'ad7', status: '200 OK', c: '#4ADE80' },
+      { time: '20:58', ev: 'Venda aprovada', ad: 'sem UTM', status: 'Sem jornada', c: '#FBBF24' },
+      { time: '19:32', ev: 'Reembolso', ad: 'ad5', status: '200 OK', c: '#F87171' }
+    ].map((e) => ({ ...e, badge: pill(e.c) })) : [];
+
+    // ---- Navegação ----
+    const tabDefs = [['overview', 'Visão geral', 'Início', 'M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z'], ['jornadas', 'Jornadas', 'Jornadas', 'M6 6a2 2 0 100-.01M18 12a2 2 0 100-.01M6 18a2 2 0 100-.01M8 6h4l4 6M8 18h4l4-6'],
+      ['anuncios', 'Anúncios', 'Anúncios', 'M3 11l15-6v14L3 13zM7 13v5'], ['funil', 'Funil', 'Funil', 'M3 4h18l-7 8v7l-4 2v-9z'], ['integ', 'Integrações', 'Integrar', 'M9 7V3M15 7V3M7 7h10v5a5 5 0 01-10 0zM12 17v4']];
+    const tabs = tabDefs.map(([k, label, short, icon]) => { const on = view === k; return { label, short, icon, cur: on ? 'page' : 'false', go: go(k),
+      style: 'font:inherit;font-size:14px;cursor:pointer;height:38px;padding:0 14px;border-radius:10px;' + (on ? 'color:#FFFFFF;background:#0F1B33;border:1px solid ' + acc : 'color:#A3A3A3;background:transparent;border:1px solid transparent'),
+      mob: 'font:inherit;font-size:10px;flex:1 1 0;min-width:0;min-height:50px;border:0;border-radius:999px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;' + (on ? 'background:rgba(59,130,246,0.22);color:#FFFFFF' : 'background:transparent;color:#9A9A9A') }; });
+    const titles = { overview: 'Visão geral', jornadas: 'Jornadas', anuncios: 'Anúncios', funil: 'Funil', integ: 'Integrações' };
+    const copy = (txt, key) => () => { try { navigator.clipboard.writeText(txt); } catch (e) {} this.setState({ [key]: true }); };
+
+    const accDD = acc;
+    const dd = (key, field, options, def, aria, opts) => {
+      const o = opts || {}, open = S.dd === key, value = S[field] || def;
+      return { open, expanded: open ? 'true' : 'false', value, aria: aria + ': ' + value,
+        toggle: () => this.setState({ dd: open ? null : key }),
+        btn: 'font:inherit;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;padding:0 ' + (o.big ? 14 : 12) + 'px;height:' + (o.big ? 48 : 40) + 'px;border-radius:' + (o.big ? 14 : 10) + 'px;background:#111111;transition:border-color .15s;border:1px solid ' + (open ? accDD : '#262626') + (o.minW ? ';min-width:' + o.minW + 'px' : ''),
+        chev: 'flex:none;transition:transform .2s;transform:rotate(' + (open ? 180 : 0) + 'deg)',
+        panel: 'position:absolute;top:calc(100% + 6px);' + (o.right ? 'right:0' : 'left:0') + ';z-index:40;min-width:100%;width:max-content;box-sizing:border-box;padding:6px;display:flex;flex-direction:column;gap:2px;background:#161616;border:1px solid #2A2A2A;border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,0.6);transform-origin:top',
+        items: options.map((label) => { const on = label === value; return { label, on, sel: on ? 'true' : 'false',
+          pick: () => this.setState({ [field]: label, dd: null }),
+          style: 'font:inherit;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:40px;padding:0 12px;border:0;border-radius:8px;text-align:left;white-space:nowrap;' + (on ? 'background:#0F1B33;color:#FFFFFF' : 'background:transparent;color:#D4D4D4') }; }) };
+    };
+    const perOpts = ['Hoje', 'Ontem', 'Últimos 3 dias', 'Últimos 7 dias', 'Últimos 30 dias'];
+    const ofOpts = ['Todas', 'Vitaminas na Garrafa'];
+    return {
+      ddPerH: dd('perH', 'period', perOpts, 'Hoje', 'Período', { right: true, minW: 170 }),
+      ddPerA: dd('perA', 'period', perOpts, 'Hoje', 'Período', { minW: 170 }),
+      ddOfO: dd('ofO', 'oferta', ofOpts, 'Todas', 'Oferta', { big: true }),
+      ddOfA: dd('ofA', 'oferta', ofOpts, 'Todas', 'Oferta', { minW: 220 }),
+      horaBR, cambioText, fxText, fxTip, fxTipHead, fxHead: fx('head'),
+      tabs, viewTitle: titles[view], isSub: view !== 'overview', isOverview: view === 'overview', isJornadas: view === 'jornadas', isAnuncios: view === 'anuncios', isFunil: view === 'funil', isInteg: view === 'integ',
+      showKpiStrip: view === 'jornadas' || view === 'anuncios' || view === 'funil', strip,
+      goOverview: go('overview'), goJornadas: go('jornadas'), goFunil: go('funil'), goInteg: go('integ'),
+      toggleDemo: () => this.setState({ demo: !demo, selSale: null, selAd: null, hover: null }), demoPressed: demo ? 'true' : 'false',
+      demoLabel: demo ? 'Dados de demonstração' : 'Ver demonstração',
+      demoBtn: 'font:inherit;font-size:12px;font-weight:500;cursor:pointer;height:36px;padding:0 14px;border-radius:10px;' + (demo ? 'background:#0F1B33;color:#BFD4F6;border:1px solid ' + acc : 'background:transparent;color:#A3A3A3;border:1px solid #262626'),
+      demoBtnSm: 'font:inherit;font-size:11px;font-weight:500;cursor:pointer;min-height:28px;padding:0 12px;border-radius:999px;' + (demo ? 'background:#0F1B33;color:#BFD4F6;border:1px solid ' + acc : 'background:transparent;color:#A3A3A3;border:1px solid #262626'),
+      noData: !demo, topKpis, mobKpis, miniKpis,
+      chartLine: line(200), chartArea: line(200) + ' L600 200 L0 200 Z', chartLineS: line(160), chartAreaS: line(160) + ' L600 160 L0 160 Z',
+      chartTicks, days, chartSum: has ? int(perDay.reduce((a, b) => a + b, 0)) + ' vendas nos últimos 7 dias' : 'Sem vendas no período',
+      chartAria: 'Vendas por dia de segunda a domingo: ' + perDay.join(', '),
+      funnelMini, funnel, rates, bandPath,
+      hasSales: rawSales.length > 0, noSales: rawSales.length === 0, sales, nodes, sel, zoomStyle, lastNodes, lastMeta,
+      zoomIn: () => this.setState({ zoom: Math.min(1.6, +(z + 0.1).toFixed(2)) }), zoomOut: () => this.setState({ zoom: Math.max(0.6, +(z - 0.1).toFixed(2)) }), zoomFit: () => this.setState({ zoom: 1 }),
+      hasAds: ads.length > 0, noAds: ads.length === 0, ads, selAd, legend, legendHelp,
+      integTitle: done === 6 ? 'Tudo configurado' : (done ? 'Configuração parcial' : 'Configuração pendente'),
+      steps, doneText: done + ' de 6 concluídos', doneBar: 'height:6px;border-radius:3px;background:' + acc + ';width:' + Math.round(done / 6 * 100) + '%',
+      gateways, gwOpen: !!gwOpenName, gwUrl, gwHelp: gwOpenName ? 'Cole esta URL no painel de webhooks da ' + gwOpenName + ' (endereço de exemplo):' : '',
+      copyGw: copy(gwUrl, 'copied'), gwCopyLabel: S.copied ? 'Copiado' : 'Copiar',
+      metaStatus: demo ? 'Conectado' : 'Desconectado', metaColor: demo ? '#4ADE80' : '#EDEDED',
+      metaInfo: demo ? '2 contas de anúncio · sincronizado há 4 min' : 'Conecte sua conta pra sincronizar campanhas, gastos e cliques.',
+      metaBtn: demo ? 'Gerenciar conexão' : 'Conectar Meta Ads', metaBtnBg: demo ? '#262626' : acc,
+      hasEvents: events.length > 0, noEvents: events.length === 0, events,
+      capiStatus: 'Pendente', capiBadge: 'font-size:12px;padding:4px 10px;border-radius:999px;background:#262626;color:#D4D4D4',
+      capiStats: [{ label: 'Vendas enviadas', value: '0 / ' + int(vendas) }, { label: 'Correspondência', value: '—' }, { label: 'Deduplicados', value: '0' }, { label: 'Último envio', value: '—' }],
+      campaignTag: '{{campaign.name}}', adTag: '{{ad.name}}', copyMcp: copy('https://app.skaevvn.com/api/mcp', 'mcpCopied'), mcpCopyLabel: S.mcpCopied ? 'Copiado' : 'Copiar'
+    };
+  }
+}
+
+__bootDC(Component, {"accent": "#3B82F6", "ticket": 37.9, "cpaEmpate": 35.3, "cambio": 5.43}, document.getElementById('tpl'), document.getElementById('app'));
+</script>
+</body>
+</html>
