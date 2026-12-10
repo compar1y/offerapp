@@ -19,8 +19,22 @@ page = f'''<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0A0A0A">
-<title>Skaevvn</title>
-<link rel="icon" href="logo.png">
+<title>Skaevvn · Painel de vendas</title>
+<meta name="description" content="Painel de vendas da Skaevvn: faturamento, lucro, CPA, funil e anúncios em um lugar só.">
+<meta name="application-name" content="Skaevvn">
+<meta name="apple-mobile-web-app-title" content="Skaevvn">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Skaevvn">
+<meta property="og:title" content="Skaevvn · Painel de vendas">
+<meta property="og:description" content="Faturamento, lucro, CPA, funil e anúncios em um lugar só.">
+<meta property="og:image" content="https://skaevvn-painel.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 {helmet}
 </head>
 <body>
