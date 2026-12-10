@@ -27,10 +27,7 @@ page = f'''<!doctype html>
 <meta property="og:site_name" content="Skaevvn">
 <meta property="og:title" content="Skaevvn · Painel de vendas">
 <meta property="og:description" content="Faturamento, lucro, CPA, funil e anúncios em um lugar só.">
-<meta property="og:image" content="https://skaevvn-painel.vercel.app/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">

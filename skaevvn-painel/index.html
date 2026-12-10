@@ -13,10 +13,7 @@
 <meta property="og:site_name" content="Skaevvn">
 <meta property="og:title" content="Skaevvn · Painel de vendas">
 <meta property="og:description" content="Faturamento, lucro, CPA, funil e anúncios em um lugar só.">
-<meta property="og:image" content="https://skaevvn-painel.vercel.app/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
@@ -34,11 +31,20 @@ a{color:#A3A3A3;text-decoration:none}a:hover{color:#FFFFFF}
 .sk-fx{cursor:help;border-bottom:1px dotted #525252;outline:none}.sk-fx:focus-visible{outline:2px solid #60A5FA;outline-offset:2px}
 .sk-mob{display:none!important}
 .sk-btn{-webkit-tap-highlight-color:transparent}
+svg[viewBox="0 0 24 24"]{stroke-linecap:square;stroke-linejoin:miter}
 .sk-btn:focus-visible{outline:2px solid #60A5FA;outline-offset:2px}
 .sk-tab:hover{color:#FFFFFF!important}
 .sk-shell{display:flex;align-items:flex-start}
 .sk-side{position:sticky;top:0;height:100vh;width:236px;flex:none;box-sizing:border-box;padding:24px 14px 20px;border-right:1px solid #1C1C1C;background:#0C0C0C;flex-direction:column;gap:6px}
 .sk-sitem{transition:background .15s,color .15s}
+.sk-side{transition:width .22s cubic-bezier(.2,.8,.2,1),padding .22s}
+.sk-logo{width:120px;transition:width .22s}
+.sk-side[data-col="1"]{width:72px;padding-left:12px;padding-right:12px}
+.sk-side[data-col="1"] .sk-logo{width:17px;margin-left:15px!important;margin-right:0!important}
+.sk-side[data-col="1"] .sk-lbl{display:none!important}
+.sk-side[data-col="1"] .sk-sitem{justify-content:center;padding:0!important;gap:0!important}
+.sk-side .sk-lbl{white-space:nowrap}
+@media (prefers-reduced-motion: reduce){.sk-side,.sk-logo{transition:none}}
 .sk-sitem:hover{background:#151515!important;color:#FFFFFF!important}
 .sk-sitem[aria-current="page"]:hover{background:#0F1B33!important}
 .sk-dots{background-image:radial-gradient(#1F2937 1px,transparent 1px);background-size:18px 18px}
@@ -56,16 +62,17 @@ a{color:#A3A3A3;text-decoration:none}a:hover{color:#FFFFFF}
 <template id="tpl">
 
 <div class="sk-shell" style="min-height: 100vh; background: #0A0A0A; color: #EDEDED; font-family: Inter, system-ui, sans-serif; font-size: 13px">
-<aside class="sk-desk sk-side" aria-label="Menu lateral" style="display: flex">
-<img src="logo.png" alt="Skaevvn" style="height: 26px; width: auto; display: block; align-self: flex-start; margin: 2px 10px 26px">
-<span style="font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #6B6B6B; padding: 0 12px 6px">Menu</span>
+<aside class="sk-desk sk-side" data-col="{{sideCol}}" aria-label="Menu lateral" style="display: flex">
+<div class="sk-logo" style="align-self: flex-start; margin: 2px 10px 26px; overflow: hidden; height: 26px"><img src="logo.png" alt="Skaevvn" style="height: 26px; width: auto; display: block; max-width: none"></div>
+<span class="sk-lbl" style="font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #6B6B6B; padding: 0 12px 6px">Menu</span>
 <nav aria-label="Navegação principal" style="display: flex; flex-direction: column; gap: 2px">
 <template data-k="for" list="{{tabs}}" as="t" hint-placeholder-count="5">
-<button class="sk-btn sk-sitem" aria-current="{{t.cur}}" onClick="{{t.go}}" style="{{t.side}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{t.icon}}"/></svg><span>{{t.label}}</span></button>
+<button class="sk-btn sk-sitem" aria-current="{{t.cur}}" aria-label="{{t.label}}" title="{{t.tip}}" onClick="{{t.go}}" style="{{t.side}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{t.icon}}"/></svg><span class="sk-lbl">{{t.label}}</span></button>
 </template>
 </nav>
 <div style="flex: 1 1 auto"></div>
-<button class="sk-btn" onClick="{{toggleDemo}}" aria-pressed="{{demoPressed}}" title="Liga e desliga os dados de demonstração" style="{{demoBtnSide}}">{{demoLabel}}</button>
+<button class="sk-btn sk-lbl" onClick="{{toggleDemo}}" aria-pressed="{{demoPressed}}" title="Liga e desliga os dados de demonstração" style="{{demoBtnSide}}">{{demoLabel}}</button>
+<button class="sk-btn sk-sitem" onClick="{{toggleSide}}" aria-expanded="{{sideExpanded}}" aria-label="{{sideToggleLabel}}" title="{{sideToggleLabel}}" style="font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid transparent; background: transparent; color: #8A8A8A; text-align: left; margin-top: 6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><path d="{{sideToggleIcon}}"/></svg><span class="sk-lbl">Recolher menu</span></button>
 </aside>
 <div class="sk-wrap" style="flex: 1 1 auto; min-width: 0; max-width: 1360px; margin: 0 auto; box-sizing: border-box; padding: 20px 32px 48px; display: flex; flex-direction: column; gap: 20px">
 
@@ -77,7 +84,7 @@ a{color:#A3A3A3;text-decoration:none}a:hover{color:#FFFFFF}
 <span class="sk-num" style="white-space: nowrap">Brasília · {{horaBR}}</span>
 </div>
 <div class="sk-dd" style="position: relative">
-<button class="sk-btn" onClick="{{ddPerH.toggle}}" aria-haspopup="listbox" aria-expanded="{{ddPerH.expanded}}" aria-label="{{ddPerH.aria}}" style="{{ddPerH.btn}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true" style="flex: none"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span style="flex: 1 1 auto; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #EDEDED">{{ddPerH.value}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true" style="{{ddPerH.chev}}"><path d="M6 9l6 6 6-6"/></svg></button>
+<button class="sk-btn" onClick="{{ddPerH.toggle}}" aria-haspopup="listbox" aria-expanded="{{ddPerH.expanded}}" aria-label="{{ddPerH.aria}}" style="{{ddPerH.btn}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true" style="flex: none"><path d="M3 8l3-3h15v16H3zM3 10h18M8 3v4M16 3v4M15.5 15.5h1v1h-1z"/></svg><span style="flex: 1 1 auto; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #EDEDED">{{ddPerH.value}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true" style="{{ddPerH.chev}}"><path d="M6 9l6 6 6-6"/></svg></button>
 <template data-k="if" value="{{ddPerH.open}}" hint-placeholder-val="{{ false }}"><div class="sk-pop" role="listbox" style="{{ddPerH.panel}}">
 <template data-k="for" list="{{ddPerH.items}}" as="o" hint-placeholder-count="3"><button class="sk-btn sk-opt" role="option" aria-selected="{{o.sel}}" onClick="{{o.pick}}" style="{{o.style}}"><span>{{o.label}}</span><template data-k="if" value="{{o.on}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2.5" aria-hidden="true" style="flex: none"><path d="M5 12l5 5L20 7"/></svg></template></button></template>
 </div></template>
@@ -97,7 +104,7 @@ a{color:#A3A3A3;text-decoration:none}a:hover{color:#FFFFFF}
 <section class="sk-desk" aria-label="Indicadores" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px">
 <template data-k="for" list="{{strip}}" as="k" hint-placeholder-count="6">
 <div style="{{k.card}}">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 13px; color: {{k.labelColor}}">{{k.label}}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{k.trend}}" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 13px; color: {{k.labelColor}}">{{k.label}}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{k.trend}}" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 7-7M15 6h6v6"/></svg></div>
 <span class="sk-num" style="font-size: clamp(17px, 1.55vw, 22px); font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{k.value}}</span>
 <template data-k="if" value="{{k.isMoney}}" hint-placeholder-val="{{ false }}"><span style="position: relative; display: inline-flex; align-self: flex-start"><span class="sk-fx sk-num" tabindex="0" onMouseEnter="{{k.fx.enter}}" onMouseLeave="{{k.fx.leave}}" onFocus="{{k.fx.enter}}" onBlur="{{k.fx.leave}}" style="font-size: 12px; color: #A3A3A3; white-space: nowrap">{{k.usd}}</span><template data-k="if" value="{{k.fx.open}}" hint-placeholder-val="{{ false }}"><span role="tooltip" style="{{fxTip}}">{{fxText}}</span></template></span></template>
 </div>
@@ -110,7 +117,7 @@ a{color:#A3A3A3;text-decoration:none}a:hover{color:#FFFFFF}
 
 <template data-k="if" value="{{noData}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: #0F1B33; border: 1px solid #1E3A6B; border-radius: 14px; padding: 14px 16px">
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" aria-hidden="true" style="flex: none"><path d="M9 7V3M15 7V3M7 7h10v5a5 5 0 01-10 0zM12 17v4"/></svg>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" aria-hidden="true" style="flex: none"><path d="M9 5H6L3 8v8l3 3h3M15 5h3l3 3v8l-3 3h-3M11.5 11.5h1v1h-1z"/></svg>
 <div style="flex: 1 1 220px; min-width: 0"><strong style="font-weight: 600; color: #FFFFFF">Nenhuma fonte conectada</strong><br><span style="color: #93B4E8; font-size: 12px">Conecte o checkout e o Meta Ads pra ver dados reais. Tudo está zerado até lá.</span></div>
 <button class="sk-btn" onClick="{{goInteg}}" style="font: inherit; font-weight: 600; border: 0; border-radius: 10px; padding: 0 16px; min-height: 40px; background: #3B82F6; color: #FFFFFF; cursor: pointer">Configurar</button>
 <button class="sk-btn" onClick="{{toggleDemo}}" style="font: inherit; border: 1px solid #1E3A6B; border-radius: 10px; padding: 0 14px; min-height: 40px; background: transparent; color: #93B4E8; cursor: pointer">Ver demonstração</button>
@@ -120,7 +127,7 @@ a{color:#A3A3A3;text-decoration:none}a:hover{color:#FFFFFF}
 <div class="sk-desk" style="display: flex; gap: 12px; align-items: stretch; flex-wrap: wrap">
 <template data-k="for" list="{{topKpis}}" as="k" hint-placeholder-count="4">
 <div tabindex="0" onMouseEnter="{{k.enter}}" onMouseLeave="{{k.leave}}" onFocus="{{k.enter}}" onBlur="{{k.leave}}" style="{{k.card}}">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 13px; color: {{k.labelColor}}">{{k.label}}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{k.trend}}" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 13px; color: {{k.labelColor}}">{{k.label}}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{k.trend}}" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 7-7M15 6h6v6"/></svg></div>
 <span class="sk-num" style="font-size: 26px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{k.value}}</span>
 <template data-k="if" value="{{k.isMoney}}" hint-placeholder-val="{{ false }}"><span style="position: relative; display: inline-flex; align-self: flex-start"><span class="sk-fx sk-num" tabindex="0" onMouseEnter="{{k.fx.enter}}" onMouseLeave="{{k.fx.leave}}" onFocus="{{k.fx.enter}}" onBlur="{{k.fx.leave}}" style="font-size: 12px; color: #A3A3A3; white-space: nowrap">{{k.usd}}</span><template data-k="if" value="{{k.fx.open}}" hint-placeholder-val="{{ false }}"><span role="tooltip" style="{{fxTip}}">{{fxText}}</span></template></span></template>
 <template data-k="if" value="{{k.hasTip}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; color: #6B6B6B">Passe o mouse para ver por anúncio</span></template>
@@ -138,7 +145,7 @@ a{color:#A3A3A3;text-decoration:none}a:hover{color:#FFFFFF}
 </div>
 </template>
 <div class="sk-dd" style="position: relative; flex: 0 1 250px; align-self: center; min-width: 0">
-<button class="sk-btn" onClick="{{ddOfO.toggle}}" aria-haspopup="listbox" aria-expanded="{{ddOfO.expanded}}" aria-label="{{ddOfO.aria}}" style="{{ddOfO.btn}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true" style="flex: none"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span style="color: #A3A3A3">Oferta</span><span style="flex: 1 1 auto; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #EDEDED">{{ddOfO.value}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true" style="{{ddOfO.chev}}"><path d="M6 9l6 6 6-6"/></svg></button>
+<button class="sk-btn" onClick="{{ddOfO.toggle}}" aria-haspopup="listbox" aria-expanded="{{ddOfO.expanded}}" aria-label="{{ddOfO.aria}}" style="{{ddOfO.btn}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true" style="flex: none"><path d="M21 13l-8 8-10-10V3h8zM7 7h1v1h-1z"/></svg><span style="color: #A3A3A3">Oferta</span><span style="flex: 1 1 auto; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #EDEDED">{{ddOfO.value}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true" style="{{ddOfO.chev}}"><path d="M6 9l6 6 6-6"/></svg></button>
 <template data-k="if" value="{{ddOfO.open}}" hint-placeholder-val="{{ false }}"><div class="sk-pop" role="listbox" style="{{ddOfO.panel}}">
 <template data-k="for" list="{{ddOfO.items}}" as="o" hint-placeholder-count="3"><button class="sk-btn sk-opt" role="option" aria-selected="{{o.sel}}" onClick="{{o.pick}}" style="{{o.style}}"><span>{{o.label}}</span><template data-k="if" value="{{o.on}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2.5" aria-hidden="true" style="flex: none"><path d="M5 12l5 5L20 7"/></svg></template></button></template>
 </div></template>
@@ -148,7 +155,7 @@ a{color:#A3A3A3;text-decoration:none}a:hover{color:#FFFFFF}
 <div class="sk-mob" style="flex-direction: column; gap: 8px">
 <template data-k="for" list="{{mobKpis}}" as="k" hint-placeholder-count="4">
 <button class="sk-btn" onClick="{{k.tap}}" aria-expanded="{{k.expanded}}" style="{{k.row}}">
-<span style="display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%"><span style="font-size: 14px; color: {{k.labelColor}}">{{k.label}}</span><span style="display: flex; align-items: center; gap: 8px"><span style="display: flex; flex-direction: column; align-items: flex-end"><span class="sk-num" style="font-size: 17px; font-weight: 600; color: #FFFFFF">{{k.value}}</span><template data-k="if" value="{{k.isMoney}}" hint-placeholder-val="{{ false }}"><span class="sk-num" style="font-size: 11px; color: #A3A3A3">{{k.usd}}</span></template></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{k.trend}}" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span></span>
+<span style="display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%"><span style="font-size: 14px; color: {{k.labelColor}}">{{k.label}}</span><span style="display: flex; align-items: center; gap: 8px"><span style="display: flex; flex-direction: column; align-items: flex-end"><span class="sk-num" style="font-size: 17px; font-weight: 600; color: #FFFFFF">{{k.value}}</span><template data-k="if" value="{{k.isMoney}}" hint-placeholder-val="{{ false }}"><span class="sk-num" style="font-size: 11px; color: #A3A3A3">{{k.usd}}</span></template></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{k.trend}}" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 7-7M15 6h6v6"/></svg></span></span>
 <template data-k="if" value="{{k.open}}" hint-placeholder-val="{{ false }}">
 <span style="display: flex; flex-direction: column; gap: 8px; width: 100%; padding-top: 10px; margin-top: 4px; border-top: 1px solid #262626; text-align: left">
 <span style="font-size: 12px; color: #A3A3A3">{{k.tipTitle}}</span>
@@ -218,7 +225,7 @@ a{color:#A3A3A3;text-decoration:none}a:hover{color:#FFFFFF}
 <h2 style="margin: 0 0 6px; font-size: 15px; font-weight: 600">Vendas recentes</h2>
 <template data-k="for" list="{{sales}}" as="s" hint-placeholder-count="3">
 <button class="sk-btn" onClick="{{s.pick}}" aria-pressed="{{s.pressed}}" style="{{s.style}}">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><path d="M3 4h2l2.5 11h11L21 8H7"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><path d="M2 4h3l2 11h12l2-8H6M8.5 19.5h1v1h-1zM17.5 19.5h1v1h-1z"/></svg>
 <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; text-align: left"><span style="font-weight: 500; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{s.title}}</span><span style="font-size: 11px; color: #A3A3A3">{{s.sub}}</span></span>
 <span aria-hidden="true">›</span>
 </button>
@@ -250,7 +257,7 @@ a{color:#A3A3A3;text-decoration:none}a:hover{color:#FFFFFF}
 <h2 style="margin: 0; font-size: 15px; font-weight: 600">Detalhes da jornada</h2>
 <template data-k="if" value="{{hasSales}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #1F1F1F">
-<span style="width: 40px; height: 40px; flex: none; border-radius: 999px; background: #1A1A1A; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></span>
+<span style="width: 40px; height: 40px; flex: none; border-radius: 999px; background: #1A1A1A; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true"><path d="M9 3h6l2 2v5l-2 2H9L7 10V5zM4 21v-3l3-3h10l3 3v3"/></svg></span>
 <div style="min-width: 0"><div style="font-weight: 500; color: #FFFFFF">{{sel.email}}</div><div style="font-size: 12px; color: #A3A3A3">{{sel.date}}</div></div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
@@ -270,7 +277,7 @@ a{color:#A3A3A3;text-decoration:none}a:hover{color:#FFFFFF}
 <div class="sk-mob" style="flex-direction: column; gap: 12px">
 <template data-k="for" list="{{sales}}" as="s" hint-placeholder-count="2">
 <button class="sk-btn" onClick="{{s.pick}}" aria-pressed="{{s.pressed}}" style="{{s.style}}">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><path d="M3 4h2l2.5 11h11L21 8H7"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><path d="M2 4h3l2 11h12l2-8H6M8.5 19.5h1v1h-1zM17.5 19.5h1v1h-1z"/></svg>
 <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; text-align: left"><span style="font-weight: 500; color: #FFFFFF">{{s.title}}</span><span style="font-size: 11px; color: #A3A3A3">{{s.sub}}</span></span>
 </button>
 </template>
@@ -299,13 +306,13 @@ a{color:#A3A3A3;text-decoration:none}a:hover{color:#FFFFFF}
 <div style="display: flex; flex-direction: column; gap: 16px">
 <div class="sk-desk" style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap">
 <div class="sk-dd" style="position: relative">
-<button class="sk-btn" onClick="{{ddPerA.toggle}}" aria-haspopup="listbox" aria-expanded="{{ddPerA.expanded}}" aria-label="{{ddPerA.aria}}" style="{{ddPerA.btn}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true" style="flex: none"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span style="flex: 1 1 auto; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #EDEDED">{{ddPerA.value}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true" style="{{ddPerA.chev}}"><path d="M6 9l6 6 6-6"/></svg></button>
+<button class="sk-btn" onClick="{{ddPerA.toggle}}" aria-haspopup="listbox" aria-expanded="{{ddPerA.expanded}}" aria-label="{{ddPerA.aria}}" style="{{ddPerA.btn}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true" style="flex: none"><path d="M3 8l3-3h15v16H3zM3 10h18M8 3v4M16 3v4M15.5 15.5h1v1h-1z"/></svg><span style="flex: 1 1 auto; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #EDEDED">{{ddPerA.value}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true" style="{{ddPerA.chev}}"><path d="M6 9l6 6 6-6"/></svg></button>
 <template data-k="if" value="{{ddPerA.open}}" hint-placeholder-val="{{ false }}"><div class="sk-pop" role="listbox" style="{{ddPerA.panel}}">
 <template data-k="for" list="{{ddPerA.items}}" as="o" hint-placeholder-count="3"><button class="sk-btn sk-opt" role="option" aria-selected="{{o.sel}}" onClick="{{o.pick}}" style="{{o.style}}"><span>{{o.label}}</span><template data-k="if" value="{{o.on}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2.5" aria-hidden="true" style="flex: none"><path d="M5 12l5 5L20 7"/></svg></template></button></template>
 </div></template>
 </div>
 <div class="sk-dd" style="position: relative">
-<button class="sk-btn" onClick="{{ddOfA.toggle}}" aria-haspopup="listbox" aria-expanded="{{ddOfA.expanded}}" aria-label="{{ddOfA.aria}}" style="{{ddOfA.btn}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true" style="flex: none"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span style="color: #A3A3A3">Oferta</span><span style="flex: 1 1 auto; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #EDEDED">{{ddOfA.value}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true" style="{{ddOfA.chev}}"><path d="M6 9l6 6 6-6"/></svg></button>
+<button class="sk-btn" onClick="{{ddOfA.toggle}}" aria-haspopup="listbox" aria-expanded="{{ddOfA.expanded}}" aria-label="{{ddOfA.aria}}" style="{{ddOfA.btn}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true" style="flex: none"><path d="M21 13l-8 8-10-10V3h8zM7 7h1v1h-1z"/></svg><span style="color: #A3A3A3">Oferta</span><span style="flex: 1 1 auto; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #EDEDED">{{ddOfA.value}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true" style="{{ddOfA.chev}}"><path d="M6 9l6 6 6-6"/></svg></button>
 <template data-k="if" value="{{ddOfA.open}}" hint-placeholder-val="{{ false }}"><div class="sk-pop" role="listbox" style="{{ddOfA.panel}}">
 <template data-k="for" list="{{ddOfA.items}}" as="o" hint-placeholder-count="3"><button class="sk-btn sk-opt" role="option" aria-selected="{{o.sel}}" onClick="{{o.pick}}" style="{{o.style}}"><span>{{o.label}}</span><template data-k="if" value="{{o.on}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2.5" aria-hidden="true" style="flex: none"><path d="M5 12l5 5L20 7"/></svg></template></button></template>
 </div></template>
@@ -322,7 +329,7 @@ a{color:#A3A3A3;text-decoration:none}a:hover{color:#FFFFFF}
 <tbody>
 <template data-k="for" list="{{ads}}" as="a" hint-placeholder-count="5">
 <tr>
-<td style="{{a.cellFirst}}"><button class="sk-btn" onClick="{{a.pick}}" aria-pressed="{{a.pressed}}" style="font: inherit; font-weight: 600; color: #FFFFFF; background: transparent; border: 0; padding: 0; cursor: pointer; display: flex; align-items: center; gap: 10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true"><path d="M3 11l15-6v14L3 13zM7 13v5"/></svg>{{a.name}}</button></td>
+<td style="{{a.cellFirst}}"><button class="sk-btn" onClick="{{a.pick}}" aria-pressed="{{a.pressed}}" style="font: inherit; font-weight: 600; color: #FFFFFF; background: transparent; border: 0; padding: 0; cursor: pointer; display: flex; align-items: center; gap: 10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true"><path d="M3 9h5l9-5v16l-9-5H3zM6 15l2 5M20.5 11.5h1v1h-1z"/></svg>{{a.name}}</button></td>
 <td style="{{a.cell}}">{{a.spendText}}<br><span class="sk-num" title="{{fxText}}" style="font-size: 11px; color: #8A8A8A">{{a.spendUsd}}</span></td><td style="{{a.cell}}">{{a.direct}}</td><td style="{{a.cell}}">{{a.assist}}</td><td style="{{a.cellCpa}}">{{a.cpaText}}<br><span class="sk-num" title="{{fxText}}" style="font-size: 11px; color: #8A8A8A">{{a.cpaUsd}}</span></td><td style="{{a.cell}}">{{a.roasText}}</td>
 <td style="{{a.cellLast}}"><span style="{{a.badgeStyle}}">{{a.badge}}</span></td>
 </tr>
@@ -412,7 +419,7 @@ a{color:#A3A3A3;text-decoration:none}a:hover{color:#FFFFFF}
 <template data-k="if" value="{{isInteg}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; align-items: center; gap: 16px">
-<span style="width: 52px; height: 52px; flex: none; border-radius: 14px; background: #0F1B33; border: 1px solid #1E3A6B; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" aria-hidden="true"><path d="M9 7V3M15 7V3M7 7h10v5a5 5 0 01-10 0zM12 17v4"/></svg></span>
+<span style="width: 52px; height: 52px; flex: none; border-radius: 14px; background: #0F1B33; border: 1px solid #1E3A6B; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" aria-hidden="true"><path d="M9 5H6L3 8v8l3 3h3M15 5h3l3 3v8l-3 3h-3M11.5 11.5h1v1h-1z"/></svg></span>
 <div style="min-width: 0"><h1 style="margin: 0 0 4px; font-size: 22px; font-weight: 600">{{integTitle}}</h1><p style="margin: 0; color: #A3A3A3">Conecte checkout, Meta Ads e o script da página pra começar a coletar vendas e jornadas.</p></div>
 </div>
 <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start">
@@ -452,7 +459,7 @@ a{color:#A3A3A3;text-decoration:none}a:hover{color:#FFFFFF}
 <div style="display: flex; gap: 16px; flex-wrap: wrap">
 <section aria-label="Meta Ads" style="flex: 1 1 260px; min-width: 0; background: #111111; border: 1px solid #262626; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; font-size: 15px; font-weight: 600">Meta Ads</h2>
-<div style="display: flex; gap: 12px; align-items: flex-start"><span style="width: 44px; height: 44px; flex: none; border-radius: 10px; border: 1px solid #262626; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg></span><div><div style="font-weight: 600; color: {{metaColor}}">{{metaStatus}}</div><div style="font-size: 12px; color: #A3A3A3; line-height: 1.5">{{metaInfo}}</div></div></div>
+<div style="display: flex; gap: 12px; align-items: flex-start"><span style="width: 44px; height: 44px; flex: none; border-radius: 10px; border: 1px solid #262626; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true"><path d="M10 7H5L3 9v6l2 2h5M14 7h5l2 2v6l-2 2h-5M8 12h8"/></svg></span><div><div style="font-weight: 600; color: {{metaColor}}">{{metaStatus}}</div><div style="font-size: 12px; color: #A3A3A3; line-height: 1.5">{{metaInfo}}</div></div></div>
 <button class="sk-btn" style="font: inherit; font-weight: 600; border: 0; border-radius: 10px; min-height: 44px; background: {{metaBtnBg}}; color: #FFFFFF; cursor: pointer">{{metaBtn}}</button>
 </section>
 <section aria-label="Últimos eventos recebidos" style="flex: 1.3 1 300px; min-width: 0; background: #111111; border: 1px solid #262626; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
@@ -606,6 +613,7 @@ a{color:#A3A3A3;text-decoration:none}a:hover{color:#FFFFFF}
 
 class Component extends DCLogic {
   componentDidMount() {
+    try { if (localStorage.getItem('sk-side-col') === '1') this.setState({ sideCol: true }); } catch (e) {}
     this._tick = setInterval(() => this.forceUpdate(), 30000);
     this._out = (e) => { if (this.state && this.state.dd && !(e.target.closest && e.target.closest('.sk-dd'))) this.setState({ dd: null }); };
     try { document.addEventListener('pointerdown', this._out, true); } catch (e) {}
@@ -774,7 +782,7 @@ class Component extends DCLogic {
       pressed: on ? 'true' : 'false', pick: () => this.set({ selSale: s.id }),
       style: 'font:inherit;width:100%;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;color:' + (on ? '#93C5FD' : '#A3A3A3') + ';background:' + (on ? '#0F1B33' : '#0D0D0D') + ';border:1px solid ' + (on ? acc : '#262626') }; });
     const cur = rawSales.find((s) => s.id === selId);
-    const adIcon = 'M3 11l15-6v14L3 13zM7 13v5', okIcon = 'M5 12l5 5L20 7', qIcon = 'M9 9a3 3 0 115 2c-1 .6-2 1.2-2 2.5M12 17h.01';
+    const adIcon = 'M3 9h5l9-5v16l-9-5H3zM6 15l2 5M20.5 11.5h1v1h-1z', okIcon = 'M4 12l5 5L20 6', qIcon = 'M8 8l2-3h4l2 3v2l-4 3v1M11.5 18.5h1v1h-1z';
     const nodeBase = 'display:flex;align-items:center;gap:8px;border-radius:12px;font-weight:600;white-space:nowrap;';
     const mk = (name, kind, last) => {
       const s = kind === 'sale' ? 'background:#1D4ED8;border:1.5px solid #60A5FA;color:#FFFFFF;box-shadow:0 0 22px rgba(59,130,246,0.55)'
@@ -800,8 +808,8 @@ class Component extends DCLogic {
 
     // ---- Integrações ----
     const ok = (b) => b ? { status: 'Concluído', badge: pill('#4ADE80') } : { status: 'Pendente', badge: 'font-size:12px;padding:4px 10px;border-radius:999px;background:#262626;color:#D4D4D4' };
-    const stepDefs = [['Script', 'M8 8l-4 4 4 4M16 8l4 4-4 4', demo], ['UTMs', 'M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1', demo], ['Webhook', 'M12 3v6M6 21a3 3 0 110-6h12a3 3 0 110 6M12 9l-4 6M12 9l4 6', demo],
-      ['Meta Ads', 'M4 15c2-8 5-8 8 0s6 8 8 0', demo], ['API de Conversões', 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5', false], ['Claude MCP', 'M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4', false]];
+    const stepDefs = [['Script', 'M8 7l-5 5 5 5M16 7l5 5-5 5M11.5 11.5h1v1h-1z', demo], ['UTMs', 'M10 7H5L3 9v6l2 2h5M14 7h5l2 2v6l-2 2h-5M8 12h8', demo], ['Webhook', 'M12 3v5M5 20h14M12 8l-6 9M12 8l6 9M11.5 2.5h1v1h-1zM4.5 19.5h1v1h-1zM18.5 19.5h1v1h-1z', demo],
+      ['Meta Ads', 'M3 16l4-8h2l3 6 3-6h2l4 8', demo], ['API de Conversões', 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5', false], ['Claude MCP', 'M12 3v6M12 15v6M3 12h6M15 12h6M5 5l4 4M15 15l4 4M19 5l-4 4M9 15l-4 4', false]];
     const steps = stepDefs.map(([label, icon, d]) => ({ label, icon, ...ok(d) }));
     const done = steps.filter((s) => s.status === 'Concluído').length;
     const gwOpenName = S.gw || null;
@@ -821,9 +829,10 @@ class Component extends DCLogic {
     ].map((e) => ({ ...e, badge: pill(e.c) })) : [];
 
     // ---- Navegação ----
-    const tabDefs = [['overview', 'Visão geral', 'Início', 'M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z'], ['jornadas', 'Jornadas', 'Jornadas', 'M6 6a2 2 0 100-.01M18 12a2 2 0 100-.01M6 18a2 2 0 100-.01M8 6h4l4 6M8 18h4l4-6'],
-      ['anuncios', 'Anúncios', 'Anúncios', 'M3 11l15-6v14L3 13zM7 13v5'], ['funil', 'Funil', 'Funil', 'M3 4h18l-7 8v7l-4 2v-9z'], ['integ', 'Integrações', 'Integrar', 'M9 7V3M15 7V3M7 7h10v5a5 5 0 01-10 0zM12 17v4']];
-    const tabs = tabDefs.map(([k, label, short, icon]) => { const on = view === k; return { label, short, icon, cur: on ? 'page' : 'false', go: go(k),
+    const tabDefs = [['overview', 'Visão geral', 'Início', 'M4 4h6v6H4zM14 4h6v3l-3 3h-3zM4 14h6v6H4zM16.5 16.5h1v1h-1z'], ['jornadas', 'Jornadas', 'Jornadas', 'M8 19h5l5-5V6M15 9l3-3 3 3M3.5 18.5h1v1h-1z'],
+      ['anuncios', 'Anúncios', 'Anúncios', 'M3 9h5l9-5v16l-9-5H3zM6 15l2 5M20.5 11.5h1v1h-1z'], ['funil', 'Funil', 'Funil', 'M3 5h18M6 10h12M9 15h6M11.5 19.5h1v1h-1z'], ['integ', 'Integrações', 'Integrar', 'M9 5H6L3 8v8l3 3h3M15 5h3l3 3v8l-3 3h-3M11.5 11.5h1v1h-1z']];
+    const sideCol = !!S.sideCol;
+    const tabs = tabDefs.map(([k, label, short, icon]) => { const on = view === k; return { label, short, icon, tip: sideCol ? label : '', cur: on ? 'page' : 'false', go: go(k),
       style: 'font:inherit;font-size:14px;cursor:pointer;height:38px;padding:0 14px;border-radius:10px;' + (on ? 'color:#FFFFFF;background:#0F1B33;border:1px solid ' + acc : 'color:#A3A3A3;background:transparent;border:1px solid transparent'),
       side: 'font:inherit;font-size:14px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;height:42px;padding:0 12px;border-radius:10px;text-align:left;' + (on ? 'color:#FFFFFF;background:#0F1B33;border:1px solid ' + acc : 'color:#A3A3A3;background:transparent;border:1px solid transparent'),
       mob: 'font:inherit;font-size:10px;flex:1 1 0;min-width:0;min-height:50px;border:0;border-radius:999px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;' + (on ? 'background:rgba(59,130,246,0.22);color:#FFFFFF' : 'background:transparent;color:#9A9A9A') }; });
@@ -849,6 +858,9 @@ class Component extends DCLogic {
       ddPerA: dd('perA', 'period', perOpts, 'Hoje', 'Período', { minW: 170 }),
       ddOfO: dd('ofO', 'oferta', ofOpts, 'Todas', 'Oferta', { big: true }),
       ddOfA: dd('ofA', 'oferta', ofOpts, 'Todas', 'Oferta', { minW: 220 }),
+      sideCol: sideCol ? '1' : '0', sideExpanded: sideCol ? 'false' : 'true', sideToggleLabel: sideCol ? 'Expandir menu' : 'Recolher menu',
+      sideToggleIcon: sideCol ? 'M3 4h18v16H3zM9 4v16M13 9l3 3-3 3' : 'M3 4h18v16H3zM9 4v16M16 9l-3 3 3 3',
+      toggleSide: () => { const v = !sideCol; try { localStorage.setItem('sk-side-col', v ? '1' : '0'); } catch (e) {} this.setState({ sideCol: v }); },
       horaBR, cambioText, fxText, fxTip, fxTipHead, fxHead: fx('head'),
       tabs, viewTitle: titles[view], isSub: view !== 'overview', isOverview: view === 'overview', isJornadas: view === 'jornadas', isAnuncios: view === 'anuncios', isFunil: view === 'funil', isInteg: view === 'integ',
       showKpiStrip: view === 'jornadas' || view === 'anuncios' || view === 'funil', strip,
