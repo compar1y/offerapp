@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "echo ok",
+  "buildCommand": "echo ok",
+  "outputDirectory": "."
+}
