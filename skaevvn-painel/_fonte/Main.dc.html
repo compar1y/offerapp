@@ -62,6 +62,7 @@ svg[viewBox="0 0 24 24"]{stroke-linecap:square;stroke-linejoin:miter}
 
 <header class="sk-desk" style="display: flex; align-items: center; gap: 28px; padding-bottom: 16px; border-bottom: 1px solid #1C1C1C; flex-wrap: wrap">
 <h1 style="margin: 0; font-size: 22px; font-weight: 600; color: #FFFFFF; letter-spacing: -0.01em">{{viewTitle}}</h1>
+<div title="Cores pelas faixas da base. Passe o mouse em cada número pra ver a faixa." style="display: flex; gap: 14px; font-size: 12px; color: #8A8A8A; cursor: help"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; background: #4ADE80; flex: none"></span>Bom</span><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; background: #FBBF24; flex: none"></span>Atenção</span><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; background: #F87171; flex: none"></span>Ruim</span></div>
 <div style="flex: 1 1 auto"></div>
 <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 12px; color: #A3A3A3">
 <span style="position: relative; display: inline-flex"><span class="sk-fx sk-num" tabindex="0" onMouseEnter="{{fxHead.enter}}" onMouseLeave="{{fxHead.leave}}" onFocus="{{fxHead.enter}}" onBlur="{{fxHead.leave}}" style="color: #EDEDED; white-space: nowrap">US$ 1 = {{cambioText}}</span><sc-if value="{{fxHead.open}}" hint-placeholder-val="{{ false }}"><span role="tooltip" style="{{fxTipHead}}">{{fxText}}</span></sc-if></span>
@@ -89,7 +90,7 @@ svg[viewBox="0 0 24 24"]{stroke-linecap:square;stroke-linejoin:miter}
 <sc-for list="{{strip}}" as="k" hint-placeholder-count="6">
 <div style="{{k.card}}">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 13px; color: {{k.labelColor}}">{{k.label}}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{k.trend}}" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 7-7M15 6h6v6"/></svg></div>
-<span class="sk-num" style="font-size: clamp(17px, 1.55vw, 22px); font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{k.value}}</span>
+<span class="sk-num" style="font-size: clamp(17px, 1.55vw, 22px); font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: {{k.vColor}}" title="{{k.vTip}}">{{k.value}}</span>
 <sc-if value="{{k.isMoney}}" hint-placeholder-val="{{ false }}"><span style="position: relative; display: inline-flex; align-self: flex-start"><span class="sk-fx sk-num" tabindex="0" onMouseEnter="{{k.fx.enter}}" onMouseLeave="{{k.fx.leave}}" onFocus="{{k.fx.enter}}" onBlur="{{k.fx.leave}}" style="font-size: 12px; color: #A3A3A3; white-space: nowrap">{{k.usd}}</span><sc-if value="{{k.fx.open}}" hint-placeholder-val="{{ false }}"><span role="tooltip" style="{{fxTip}}">{{fxText}}</span></sc-if></span></sc-if>
 </div>
 </sc-for>
@@ -112,7 +113,7 @@ svg[viewBox="0 0 24 24"]{stroke-linecap:square;stroke-linejoin:miter}
 <sc-for list="{{topKpis}}" as="k" hint-placeholder-count="4">
 <div tabindex="0" onMouseEnter="{{k.enter}}" onMouseLeave="{{k.leave}}" onFocus="{{k.enter}}" onBlur="{{k.leave}}" style="{{k.card}}">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 13px; color: {{k.labelColor}}">{{k.label}}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{k.trend}}" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 7-7M15 6h6v6"/></svg></div>
-<span class="sk-num" style="font-size: 26px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{k.value}}</span>
+<span class="sk-num" style="font-size: 26px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: {{k.vColor}}" title="{{k.vTip}}">{{k.value}}</span>
 <sc-if value="{{k.isMoney}}" hint-placeholder-val="{{ false }}"><span style="position: relative; display: inline-flex; align-self: flex-start"><span class="sk-fx sk-num" tabindex="0" onMouseEnter="{{k.fx.enter}}" onMouseLeave="{{k.fx.leave}}" onFocus="{{k.fx.enter}}" onBlur="{{k.fx.leave}}" style="font-size: 12px; color: #A3A3A3; white-space: nowrap">{{k.usd}}</span><sc-if value="{{k.fx.open}}" hint-placeholder-val="{{ false }}"><span role="tooltip" style="{{fxTip}}">{{fxText}}</span></sc-if></span></sc-if>
 <sc-if value="{{k.hasTip}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; color: #6B6B6B">Passe o mouse para ver por anúncio</span></sc-if>
 <sc-if value="{{k.open}}" hint-placeholder-val="{{ false }}">
@@ -139,7 +140,7 @@ svg[viewBox="0 0 24 24"]{stroke-linecap:square;stroke-linejoin:miter}
 <div class="sk-mob" style="flex-direction: column; gap: 8px">
 <sc-for list="{{mobKpis}}" as="k" hint-placeholder-count="4">
 <button class="sk-btn" onClick="{{k.tap}}" aria-expanded="{{k.expanded}}" style="{{k.row}}">
-<span style="display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%"><span style="font-size: 14px; color: {{k.labelColor}}">{{k.label}}</span><span style="display: flex; align-items: center; gap: 8px"><span style="display: flex; flex-direction: column; align-items: flex-end"><span class="sk-num" style="font-size: 17px; font-weight: 600; color: #FFFFFF">{{k.value}}</span><sc-if value="{{k.isMoney}}" hint-placeholder-val="{{ false }}"><span class="sk-num" style="font-size: 11px; color: #A3A3A3">{{k.usd}}</span></sc-if></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{k.trend}}" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 7-7M15 6h6v6"/></svg></span></span>
+<span style="display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%"><span style="font-size: 14px; color: {{k.labelColor}}">{{k.label}}</span><span style="display: flex; align-items: center; gap: 8px"><span style="display: flex; flex-direction: column; align-items: flex-end"><span class="sk-num" title="{{k.vTip}}" style="font-size: 17px; font-weight: 600; color: {{k.vColor}}">{{k.value}}</span><sc-if value="{{k.isMoney}}" hint-placeholder-val="{{ false }}"><span class="sk-num" style="font-size: 11px; color: #A3A3A3">{{k.usd}}</span></sc-if></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{k.trend}}" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 7-7M15 6h6v6"/></svg></span></span>
 <sc-if value="{{k.open}}" hint-placeholder-val="{{ false }}">
 <span style="display: flex; flex-direction: column; gap: 8px; width: 100%; padding-top: 10px; margin-top: 4px; border-top: 1px solid #262626; text-align: left">
 <span style="font-size: 12px; color: #A3A3A3">{{k.tipTitle}}</span>
@@ -155,7 +156,7 @@ svg[viewBox="0 0 24 24"]{stroke-linecap:square;stroke-linejoin:miter}
 <sc-for list="{{miniKpis}}" as="k" hint-placeholder-count="6">
 <div style="background: #111111; border: 1px solid #262626; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0">
 <span style="font-size: 12px; color: #A3A3A3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{k.label}}</span>
-<span class="sk-num" style="font-size: 18px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: {{k.color}}">{{k.value}}</span>
+<span class="sk-num" style="font-size: 18px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: {{k.color}}" title="{{k.tip}}">{{k.value}}</span>
 <sc-if value="{{k.isMoney}}" hint-placeholder-val="{{ false }}"><span style="position: relative; display: inline-flex; align-self: flex-start"><span class="sk-fx sk-num" tabindex="0" onMouseEnter="{{k.fx.enter}}" onMouseLeave="{{k.fx.leave}}" onFocus="{{k.fx.enter}}" onBlur="{{k.fx.leave}}" style="font-size: 12px; color: #A3A3A3; white-space: nowrap">{{k.usd}}</span><sc-if value="{{k.fx.open}}" hint-placeholder-val="{{ false }}"><span role="tooltip" style="{{fxTip}}">{{fxText}}</span></sc-if></span></sc-if>
 <span style="font-size: 11px; line-height: 1.4; color: #6B6B6B">{{k.note}}</span>
 </div>
@@ -314,7 +315,7 @@ svg[viewBox="0 0 24 24"]{stroke-linecap:square;stroke-linejoin:miter}
 <sc-for list="{{ads}}" as="a" hint-placeholder-count="5">
 <tr>
 <td style="{{a.cellFirst}}"><button class="sk-btn" onClick="{{a.pick}}" aria-pressed="{{a.pressed}}" style="font: inherit; font-weight: 600; color: #FFFFFF; background: transparent; border: 0; padding: 0; cursor: pointer; display: flex; align-items: center; gap: 10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A3A3A3" stroke-width="2" aria-hidden="true"><path d="M3 9h5l9-5v16l-9-5H3zM6 15l2 5M20.5 11.5h1v1h-1z"/></svg>{{a.name}}</button></td>
-<td style="{{a.cell}}">{{a.spendText}}<br><span class="sk-num" title="{{fxText}}" style="font-size: 11px; color: #8A8A8A">{{a.spendUsd}}</span></td><td style="{{a.cell}}">{{a.direct}}</td><td style="{{a.cell}}">{{a.assist}}</td><td style="{{a.cellCpa}}">{{a.cpaText}}<br><span class="sk-num" title="{{fxText}}" style="font-size: 11px; color: #8A8A8A">{{a.cpaUsd}}</span></td><td style="{{a.cell}}">{{a.roasText}}</td>
+<td style="{{a.cell}}">{{a.spendText}}<br><span class="sk-num" title="{{fxText}}" style="font-size: 11px; color: #8A8A8A">{{a.spendUsd}}</span></td><td style="{{a.cell}}">{{a.direct}}</td><td style="{{a.cell}}">{{a.assist}}</td><td style="{{a.cellCpa}}" title="{{a.cpaTip}}">{{a.cpaText}}<br><span class="sk-num" title="{{fxText}}" style="font-size: 11px; color: #8A8A8A">{{a.cpaUsd}}</span></td><td style="{{a.cell}}">{{a.roasText}}</td>
 <td style="{{a.cellLast}}"><span style="{{a.badgeStyle}}">{{a.badge}}</span></td>
 </tr>
 </sc-for>
@@ -366,7 +367,7 @@ svg[viewBox="0 0 24 24"]{stroke-linecap:square;stroke-linejoin:miter}
 <section class="sk-desk" aria-label="Funil de conversão" style="background: #111111; border: 1px solid #262626; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; font-size: 15px; font-weight: 600">Funil de conversão</h2>
 <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); text-align: center">
-<sc-for list="{{funnel}}" as="f" hint-placeholder-count="5"><div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #A3A3A3">{{f.label}}</span><span class="sk-num" style="font-size: 24px; font-weight: 600">{{f.value}}</span><span class="sk-num" title="{{f.costTitle}}" style="font-size: 11px; color: #6B6B6B; white-space: nowrap">{{f.cost}}</span><sc-if value="{{f.hasCr}}" hint-placeholder-val="{{ false }}"><span class="sk-num" title="Visitas à página ÷ cliques no anúncio. Meta da base: acima de 70%." style="font-size: 11px; color: {{f.crColor}}; white-space: nowrap">Connect rate {{f.cr}}</span></sc-if></div></sc-for>
+<sc-for list="{{funnel}}" as="f" hint-placeholder-count="5"><div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #A3A3A3">{{f.label}}</span><span class="sk-num" style="font-size: 24px; font-weight: 600">{{f.value}}</span><span class="sk-num" title="{{f.costTitle}}" style="font-size: 11px; color: #6B6B6B; white-space: nowrap">{{f.cost}}</span><sc-if value="{{f.hasCr}}" hint-placeholder-val="{{ false }}"><span class="sk-num" title="Visitas à página ÷ cliques no anúncio. Verde a partir de 80%, amarelo de 70% a 80%, vermelho abaixo de 70%." style="font-size: 11px; color: {{f.crColor}}; white-space: nowrap">Connect rate {{f.cr}}</span></sc-if></div></sc-for>
 </div>
 <div style="position: relative; height: 170px">
 <svg viewBox="0 0 1000 170" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
@@ -383,7 +384,7 @@ svg[viewBox="0 0 24 24"]{stroke-linecap:square;stroke-linejoin:miter}
 <section class="sk-mob" aria-label="Funil de conversão" style="flex-direction: column; gap: 0">
 <span style="font-size: 12px; color: #A3A3A3; padding-bottom: 10px">Taxa sobre a etapa anterior</span>
 <sc-for list="{{funnel}}" as="f" hint-placeholder-count="5">
-<sc-if value="{{f.hasRate}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 12px; height: 28px; padding-left: 9px"><span style="width: 2px; height: 100%; background: #1E3A6B"></span><span class="sk-num" style="font-size: 12px; color: #93B4E8">↓ {{f.rate}}</span></div></sc-if>
+<sc-if value="{{f.hasRate}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 12px; height: 28px; padding-left: 9px"><span style="width: 2px; height: 100%; background: #1E3A6B"></span><span class="sk-num" style="font-size: 12px; color: {{f.rateColor}}">↓ {{f.rate}}</span></div></sc-if>
 <div style="display: flex; align-items: center; gap: 12px"><span style="{{f.dotM}}"></span><div style="{{f.rowM}}"><span style="display: flex; flex-direction: column; gap: 2px"><span>{{f.label}}</span><span class="sk-num" style="font-size: 11px; color: #6B6B6B">{{f.cost}}</span><sc-if value="{{f.hasCr}}" hint-placeholder-val="{{ false }}"><span class="sk-num" style="font-size: 11px; color: {{f.crColor}}">Connect rate {{f.cr}}</span></sc-if></span><span class="sk-num" style="font-weight: 600; font-size: 16px">{{f.value}}</span></div></div>
 </sc-for>
 </section>
@@ -568,6 +569,29 @@ class Component extends DCLogic {
       if (cpa <= empate * 1.2) return 'neutro';
       return 'deficitario';
     };
+    // ---- Faixas da base (verde bom, amarelo atenção, vermelho ruim) ----
+    const COR = { bom: '#4ADE80', medio: '#FBBF24', ruim: '#F87171', nada: '#EDEDED' };
+    const seguro = empate * 0.75, roasEmp = T / empate, roasSeg = T / seguro;
+    const p1 = (x) => nf(x * 100, 0) + '%';
+    const REGRAS = {
+      cpa: { lo: true, b: seguro, m: empate, f: (x) => brl(x), txt: 'CPA máximo seguro = 75% do empate' },
+      ic: { lo: true, b: T * 0.10, m: T * 0.15, f: (x) => brl(x), txt: 'Meta: 10% do ticket' },
+      roas: { b: roasSeg, m: roasEmp, f: (x) => nf(x, 2), txt: 'Empate = ticket ÷ CPA de empate' },
+      ctr: { b: 0.03, m: 0.015, f: p1, txt: 'CTR no link' },
+      connect: { b: 0.80, m: 0.70, f: p1, txt: '93%+ é ótimo; 80% = 1 clique perdido a cada 5' },
+      pagIc: { b: 0.10, m: 0.05, f: p1, txt: 'Visita → checkout (combinado: abaixo de 10% olhar a página/oferta)' },
+      checkout: { b: 0.30, m: 0.20, f: p1, txt: 'Conversão do checkout: mínimo 30%' }
+    };
+    const nota = (k, v) => {
+      if (v == null || !isFinite(v)) return { c: COR.nada, tip: '' };
+      if (k === 'lucro') return { c: v > 0 ? COR.bom : v < 0 ? COR.ruim : COR.nada, tip: 'Verde: lucro positivo. Vermelho: prejuízo.' };
+      const r = REGRAS[k], lv = r.lo ? (v <= r.b ? 'bom' : v <= r.m ? 'medio' : 'ruim') : (v >= r.b ? 'bom' : v >= r.m ? 'medio' : 'ruim');
+      const tip = r.lo ? 'Verde até ' + r.f(r.b) + ' · amarelo até ' + r.f(r.m) + ' · vermelho acima. ' + r.txt + '.'
+        : 'Verde a partir de ' + r.f(r.b) + ' · amarelo de ' + r.f(r.m) + ' a ' + r.f(r.b) + ' · vermelho abaixo de ' + r.f(r.m) + '. ' + r.txt + '.';
+      return { c: COR[lv], tip };
+    };
+    const razao = (a, b) => b > 0 ? a / b : null;
+
     const selAdName = S.selAd || (rawAds[0] && rawAds[0].name);
     const maxAttr = Math.max(1, ...rawAds.map((a) => Math.max(a.direct, a.assist)));
     const ads = rawAds.map((a, i) => {
@@ -578,7 +602,7 @@ class Component extends DCLogic {
       return { name: a.name, direct: int(a.direct), assist: int(a.assist), spendText: brl(a.spend), spendUsd: usd(a.spend), cpaText: cpa == null ? '—' : brl(cpa), cpaUsd: usdOr(cpa), roasText: nf(roas, 2),
         badge: cats[k].name, badgeStyle: pill(cats[k].c), desc: cats[k].desc, pressed: on ? 'true' : 'false',
         pick: () => this.set({ selAd: a.name }), rowStyle: 'cursor:pointer',
-        cell, cellCpa: cell + ';color:' + (cpa == null ? '#A3A3A3' : (cpa <= empate ? '#4ADE80' : '#F87171')),
+        cell, cellCpa: cell + ';color:' + (cpa == null ? '#A3A3A3' : nota('cpa', cpa).c), cpaTip: cpa == null ? '' : nota('cpa', cpa).tip,
         cellFirst: cell + ';padding-left:12px;border-left:' + bd + ';border-radius:10px 0 0 10px', cellLast: cell + ';border-right:' + bd + ';border-radius:0 10px 10px 0',
         mobStyle: 'font:inherit;color:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:12px;padding:14px 16px;border-radius:14px;background:' + (on ? '#0F1B33' : '#111111') + ';border:1px solid ' + (on ? acc : '#262626'),
         barDirect: 'height:8px;border-radius:4px;background:' + acc + ';width:' + Math.round(a.direct / maxAttr * 100) + '%',
@@ -600,28 +624,29 @@ class Component extends DCLogic {
     const tipTitle = (l) => has ? l + ' por anúncio (último clique)' : 'Nenhuma venda ainda. Quando entrar, aparece aqui de qual anúncio veio.';
     const hov = S.hover || null;
     const trendC = has ? acc : '#404040';
-    const big = (label, value, hl, kind, num) => {
-      const tip = kind ? byAd(kind) : null, open = !!tip && hov === label;
-      return { label, value, isMoney: num != null, usd: usdOr(num), fx: fx('b-' + label + '-' + (kind ? 'k' : 's')), hasTip: !!tip, open, tip: tip || [], tipTitle: tipTitle(label), trend: trendC, labelColor: hl ? '#BFD4F6' : '#A3A3A3',
+    const big = (label, value, hl, kind, num, nt) => {
+      const tip = kind ? byAd(kind) : null, open = !!tip && hov === label, n = nt || { c: '#FFFFFF', tip: '' };
+      return { label, value, vColor: n.c === COR.nada ? '#FFFFFF' : n.c, vTip: n.tip, isMoney: num != null, usd: usdOr(num), fx: fx('b-' + label + '-' + (kind ? 'k' : 's')), hasTip: !!tip, open, tip: tip || [], tipTitle: tipTitle(label), trend: trendC, labelColor: hl ? '#BFD4F6' : '#A3A3A3',
         card: 'position:relative;flex:1 1 170px;min-width:0;outline:none;box-sizing:border-box;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;' + (kind ? 'cursor:help;' : '') + (hl ? 'background:#0F1B33;border:1px solid ' + acc + ';box-shadow:0 0 24px rgba(59,130,246,0.18)' : 'background:#111111;border:1px solid ' + (open ? '#3A3A3A' : '#262626')),
         enter: () => kind && this.set({ hover: label }), leave: () => this.set({ hover: null }),
         tap: () => this.set({ hover: hov === label ? null : label }), expanded: open ? 'true' : 'false',
         row: 'font:inherit;color:inherit;width:100%;cursor:pointer;display:flex;flex-direction:column;align-items:stretch;padding:14px 16px;border-radius:12px;' + (hl ? 'background:#0F1B33;border:1px solid ' + acc : 'background:#111111;border:1px solid #262626') };
     };
+    const nLucro = has ? nota('lucro', lucro) : null, nRoas = gasto > 0 ? nota('roas', fat / gasto) : null;
     const vFat = brl(fat), vLucro = brl(lucro), vVendas = int(vendas), vRoas = gasto > 0 ? nf(fat / gasto, 2) : '—';
     const vGasto = brl(gasto), vCpa = vendas > 0 && gasto > 0 ? brl(gasto / vendas) : '—';
     const cpaV = vendas > 0 && gasto > 0 ? gasto / vendas : null;
-    const topKpis = [big('Faturamento', vFat, false, 'fat', fat), big('Lucro', vLucro, true, 'lucro', lucro), big('Vendas', vVendas, false, 'vendas'), big('ROAS', vRoas, false, null)];
-    const mobKpis = [big('Faturamento', vFat, false, 'fat', fat), big('Lucro', vLucro, true, 'lucro', lucro), big('Vendas', vVendas, false, 'vendas'), big('ROAS', vRoas, false, null)];
-    const strip6 = [big('Faturamento', vFat, false, undefined, fat), big('Gasto', vGasto, false, undefined, gasto), big('Lucro', vLucro, true, undefined, lucro), big('ROAS', vRoas), big('Vendas', vVendas), big('CPA', vCpa, false, undefined, cpaV)];
+    const topKpis = [big('Faturamento', vFat, false, 'fat', fat), big('Lucro', vLucro, true, 'lucro', lucro, nLucro), big('Vendas', vVendas, false, 'vendas'), big('ROAS', vRoas, false, null, undefined, nRoas)];
+    const mobKpis = [big('Faturamento', vFat, false, 'fat', fat), big('Lucro', vLucro, true, 'lucro', lucro, nLucro), big('Vendas', vVendas, false, 'vendas'), big('ROAS', vRoas, false, null, undefined, nRoas)];
+    const strip6 = [big('Faturamento', vFat, false, undefined, fat), big('Gasto', vGasto, false, undefined, gasto), big('Lucro', vLucro, true, undefined, lucro, nLucro), big('ROAS', vRoas, false, undefined, undefined, nRoas), big('Vendas', vVendas), big('CPA', vCpa, false, undefined, cpaV, nota('cpa', cpaV))];
     const strip = view === 'anuncios' ? [strip6[0], strip6[2], strip6[4], strip6[3]] : strip6;
     const cpaN = vendas > 0 && gasto > 0 ? gasto / vendas : null, icN = steps5[3] > 0 && gasto > 0 ? gasto / steps5[3] : null;
-    const judge = (v, lim) => v == null ? '#EDEDED' : (v <= lim ? '#4ADE80' : '#F87171');
+    const nCpa = nota('cpa', cpaN), nIc = nota('ic', icN), nCk = nota('checkout', razao(steps5[4], steps5[3]));
     const miniKpis = [
-      { label: 'CPA', value: vCpa, color: judge(cpaN, empate), note: 'Empate ' + brl(empate) + ' · ' + usd(empate), isMoney: cpaN != null, usd: usdOr(cpaN), fx: fx('m-cpa') },
-      { label: 'Custo por IC', value: icN == null ? '—' : brl(icN), color: judge(icN, T * 0.1), note: 'Meta ≤ ' + brl(T * 0.1) + ' · ' + usd(T * 0.1) + ' (10% do ticket)', isMoney: icN != null, usd: usdOr(icN), fx: fx('m-ic') },
+      { label: 'CPA', value: vCpa, color: nCpa.c, tip: nCpa.tip, note: 'Empate ' + brl(empate) + ' · ' + usd(empate), isMoney: cpaN != null, usd: usdOr(cpaN), fx: fx('m-cpa') },
+      { label: 'Custo por IC', value: icN == null ? '—' : brl(icN), color: nIc.c, tip: nIc.tip, note: 'Meta ≤ ' + brl(T * 0.1) + ' · ' + usd(T * 0.1) + ' (10% do ticket)', isMoney: icN != null, usd: usdOr(icN), fx: fx('m-ic') },
       { label: 'Gasto em anúncios', value: vGasto, color: '#EDEDED', note: 'Valor cobrado no BM (US$)', isMoney: true, usd: usd(gasto), fx: fx('m-gasto') },
-      { label: 'Checkout → venda', value: pct(steps5[4], steps5[3]), color: '#EDEDED', note: 'Vendas ÷ checkouts iniciados' },
+      { label: 'Checkout → venda', value: pct(steps5[4], steps5[3]), color: nCk.c, tip: nCk.tip, note: 'Vendas ÷ checkouts iniciados' },
       { label: 'Tempo até comprar', value: has ? '2,4 dias' : '—', color: '#EDEDED', note: 'Média do 1º acesso à compra' },
       { label: 'Ticket médio', value: vendas > 0 ? brl(fat / vendas) : '—', color: '#EDEDED', note: 'Com order bump', isMoney: vendas > 0, usd: vendas > 0 ? usd(fat / vendas) : '—', fx: fx('m-ticket') }
     ];
@@ -645,15 +670,17 @@ class Component extends DCLogic {
     const bandPath = topP + botP + ' Z';
     const unit = ['CPM', 'por clique', 'por visita', 'por checkout', 'por venda'];
     const costOf = (v, i) => gasto > 0 && v > 0 ? (i === 0 ? gasto / v * 1000 : gasto / v) : null;
+    const rateKeys = ['ctr', 'connect', 'pagIc', 'checkout'];
     const funnel = steps5.map((v, i) => ({ label: flabels[i], value: int(v),
-      hasCr: i === 2, cr: pct(steps5[2], steps5[1]), crColor: steps5[1] > 0 ? (steps5[2] / steps5[1] >= 0.7 ? '#4ADE80' : '#FBBF24') : '#6B6B6B',
+      hasCr: i === 2, cr: pct(steps5[2], steps5[1]), crColor: steps5[1] > 0 ? nota('connect', steps5[2] / steps5[1]).c : '#6B6B6B', rateColor: i > 0 && steps5[i - 1] > 0 ? nota(rateKeys[i - 1], v / steps5[i - 1]).c : '#93B4E8',
       cost: (i === 0 ? 'CPM ' : '') + (costOf(v, i) == null ? '—' : brl(costOf(v, i))) + (i ? ' ' + unit[i] : ''),
       costTitle: costOf(v, i) == null ? 'Sem gasto ainda' : (i === 0 ? 'Custo por mil impressões: ' : 'Custo ' + unit[i] + ': ') + brl(costOf(v, i)) + ' · ' + usd(costOf(v, i)), rate: i ? pct(v, steps5[i - 1]) : '', hasRate: i > 0,
       dot: 'position:absolute;top:50%;left:' + (10 + i * 20) + '%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:999px;background:#0A0A0A;border:2px solid ' + (has ? '#93C5FD' : '#404040') + (has ? ';box-shadow:0 0 12px rgba(96,165,250,0.8)' : ''),
       dotM: 'width:20px;height:20px;flex:none;box-sizing:border-box;border-radius:999px;border:2px solid ' + (i === 4 && has ? acc : '#3B5B8F') + ';background:#0A0A0A',
       rowM: 'flex:1 1 auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 16px;border-radius:12px;' + (i === 4 ? 'background:#0F1B33;border:1px solid ' + acc : 'background:#111111;border:1px solid #262626') }));
-    const rates = steps5.slice(1).map((v, i) => ({ value: pct(v, steps5[i]), title: flabels[i + 1] + ' ÷ ' + flabels[i],
-      style: 'position:absolute;top:50%;left:' + (20 + i * 20) + '%;transform:translate(-50%,-50%);border:1px solid #262626;background:#0D0D0D;border-radius:999px;padding:8px 18px;font-weight:600;font-size:15px;white-space:nowrap' }));
+    const rateN = steps5.slice(1).map((v, i) => nota(rateKeys[i], razao(v, steps5[i])));
+    const rates = steps5.slice(1).map((v, i) => ({ value: pct(v, steps5[i]), title: flabels[i + 1] + ' ÷ ' + flabels[i] + (rateN[i].tip ? '. ' + rateN[i].tip : ''),
+      style: 'color:' + rateN[i].c + ';position:absolute;top:50%;left:' + (20 + i * 20) + '%;transform:translate(-50%,-50%);border:1px solid #262626;background:#0D0D0D;border-radius:999px;padding:8px 18px;font-weight:600;font-size:15px;white-space:nowrap' }));
     const mini = [['Visitas', 2], ['Checkout', 3], ['Vendas', 4]];
     const funnelMini = mini.map(([l, i], j) => ({ label: l, value: int(steps5[i]), arrow: j < 2, labelColor: j === 2 ? '#BFD4F6' : '#A3A3A3',
       style: 'flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:12px;' + (j === 2 ? 'background:#0F1B33;border:1px solid ' + acc : 'background:#0D0D0D;border:1px solid #262626') }));
